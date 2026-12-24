@@ -127,10 +127,16 @@ i18n:
   en-US:
     name: NAS Post Office
     description: Scan a QR code to send photos, videos and documents to a mailbox on your NAS. No account or app installation is required. Files stay local unless you explicitly enable an external service.
-    author: 邹佳文
-    publisher: 邹佳文
+    author: Javen Zou
+    official: https://github.com/JavenZou
+    help: https://github.com/JavenZou/nas-post-office/blob/main/docs/HELP.md
+    publisher: Javen Zou
+    publisher_link: https://github.com/JavenZou
   zh-CN:
     name: NAS 小邮局
     description: 扫码即可向 NAS 投递箱上传照片、视频和文档，无需注册账号或安装 App。默认纯本地运行，文件保存在你授权的共享文件夹中。
-    author: 邹佳文
-    publisher: 邹佳文
+    author: Javen Zou
+    official: https://github.com/JavenZou
+    help: https://github.com/JavenZou/nas-post-office/blob/main/docs/HELP.md
+    publisher: Javen Zou
+    publisher_link: https://github.com/JavenZou
