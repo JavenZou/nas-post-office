@@ -1,8 +1,21 @@
 # 自测报告
 
-- 版本：v0.1.0（基线报告为 build 9，测试日期 2026-12-23；build 10 增量验证见下方）
+- 版本：v0.1.0（基线报告为 build 9，测试日期 2026-12-23；build 11 增量验证见下方）
 - 测试环境：Windows（DSH 工作区）；Node.js v24.18.0；npm 12.0.1；Docker 29.6.2 (linux/amd64)；Microsoft Edge 无头模式（Playwright Core，仅用于界面验收）
-- 代码状态：当前构建 **0.1.0.0010**（build 10）：保持原版界面；`npm test` 24 项全部通过；amd64/arm64 镜像构建成功；新版 UPK 已生成。
+- 代码状态：当前构建 **0.1.0.0011**（build 11）：保持原版界面；项目已迁入 `JavenZou/nas-post-office`；`npm test` 24 项全部通过；amd64/arm64 镜像构建成功；新版 UPK 已生成。
+
+## build 11 增量验证（2026-12-24）
+
+- 仓库：GitHub 登录名由 `Zou-Jia-Wen` 改为 `JavenZou`（显示名 `Javen Zou`）；新建公开项目仓库 <https://github.com/JavenZou/nas-post-office> 并推送当前项目源码与文档。
+- 公开链接已确认可访问（仓库页、隐私政策、技术支持三个 URL 均返回 HTTP 200）：隐私政策 `https://github.com/JavenZou/nas-post-office/blob/main/docs/PRIVACY.md`，技术支持 `https://github.com/JavenZou/nas-post-office/blob/main/docs/SUPPORT.md`；两条写入 `project.yaml` 对应字段。
+- 版本范围：界面、业务 API、数据库迁移与安装参数保持 build 9 稳定实现；仅调整公开合规链接及构建/帮助页版本说明至 build 11。
+- 后端回归：`npm test` 24/24 通过。
+- 镜像：`docker buildx build --platform linux/amd64` 与 `linux/arm64` 均成功构建 `nas-post-office:0.1.0.0011`，并 `docker save` 导出到 `packaging/ugos/rootfs_{amd64,arm64}/images/nas-post-office-0.1.0.0011.tar`。
+- 容器启动验证：加载 amd64 镜像并启动临时容器，`healthz` 返回 200；管理员登录成功；`/api/admin/me` 返回 `appBuild=0.1.0.0011`、`databaseEncrypted=true`；容器内 `base.css` 仍为原版界面资源，`/support`、`/privacy` 页面显示 build 11 版本说明。
+- UPK：在 `debian:bookworm-slim` 容器内使用官方 Linux 版 `ugcli 1.1.0.31` 执行 `ugcli check --path /work`（**check passed**）和 `ugcli pack --arch all --build 11 --product-series all`，生成 amd64/arm64 两个 `nasync` UPK。
+- 包元数据：两个架构的 `.product.json` 均为 `version=0.1.0.0011`、`productSeries=nasync`、`allowAddAccessPath=true`，`privacyPolicyLink` 与 `technicalSupportLink` 均准确写入 `JavenZou/nas-post-office` 的 GitHub 链接；生成的 `config.json` 核对 `port=29090`、`openType=tab`。打包环境内目录权限 `0755`、普通文件 `0644`、`.check-app` 为 `0600`。
+- 产物：`amd64_nasync_com.personal.naspostoffice.app_0.1.0.0011.upk`（95,579,603 字节，SHA-256 `7fa84b507ce077e503c88d643e2958c0737185e7d5066c9f5adcb18863cb81e6`）；`arm64_nasync_com.personal.naspostoffice.app_0.1.0.0011.upk`（95,202,410 字节，SHA-256 `c464c9a6f26b016c98d56113d1a939ccfff90378ce1806db2c15f4dd93a04c43`）。
+- **仍未验证**：真实绿联 NAS 上的 UPK 安装、启动、升级、开发者签名/整机授权与安装后运行；完整基线条目见下方记录与 [packaging/ugos/README.md](../packaging/ugos/README.md)。
 
 ## build 10 增量验证（2026-12-24）
 
