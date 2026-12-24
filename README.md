@@ -106,8 +106,6 @@ $env:POSTOFFICE_DATA_DIR = ".\data"; $env:POSTOFFICE_SHARED_ROOT = ".\shared"; n
 ```text
 dist/upk/amd64_nasync_com.personal.naspostoffice.app_0.1.0.0009.upk   # x86_64 NAS（历史包）
 dist/upk/arm64_nasync_com.personal.naspostoffice.app_0.1.0.0009.upk   # ARM64 NAS（历史包）
-dist/upk/amd64_nasync_com.personal.naspostoffice.app_0.1.0.0010.upk   # x86_64 NAS（历史包）
-dist/upk/arm64_nasync_com.personal.naspostoffice.app_0.1.0.0010.upk   # ARM64 NAS（历史包）
 dist/upk/amd64_nasync_com.personal.naspostoffice.app_0.1.0.0011.upk   # x86_64 NAS（历史包）
 dist/upk/arm64_nasync_com.personal.naspostoffice.app_0.1.0.0011.upk   # ARM64 NAS（历史包）
 dist/upk/amd64_nasync_com.personal.naspostoffice.app_0.1.0.0012.upk   # x86_64 NAS（当前）
@@ -122,7 +120,7 @@ dist/upk/SHA256SUMS.txt
 - 公开链接：GitHub 登录名为 `JavenZou`（显示名 Javen Zou）；项目仓库为 <https://github.com/JavenZou/nas-post-office>，隐私政策为 <https://github.com/JavenZou/nas-post-office/blob/main/docs/PRIVACY.md>，技术支持为 <https://github.com/JavenZou/nas-post-office/blob/main/docs/SUPPORT.md>，使用帮助为 <https://github.com/JavenZou/nas-post-office/blob/main/docs/HELP.md>；三条分别写入 `privacy_policy_link`、`technical_support_link` 与 `i18n.help`，`i18n.official` 与 `i18n.publisher_link` 指向 <https://github.com/JavenZou>。
 - build 9：修复 Docker 应用设置为 `open_type: inner` 时桌面窗口只显示 UGOS 桌面的问题，恢复用浏览器标签页打开（`open_type: tab`）。UGOS 的 `inner` 窗口需要原生应用提供 `rootfs_common/www` 桌面前端，而官方 Docker 应用目录只允许 `icon.png` 与 `docker-compose.yaml`，因此 Docker 包无法提供该前端；要真正内置窗口需要另行制作原生应用。
 - build 8 已实现并保留：数据库改为加密 SQLite，旧版明文数据库首次启动自动迁移；内部密钥迁移到 `secrets.key`，管理员口令继续使用 scrypt 哈希；新增内置 `/privacy` 隐私政策与 `/support` 技术支持页面，管理端与上传页均可打开。build 7 以来的额外可访问文件夹、自定义二维码地址、二维码再次展示、`#recycle` 过滤和新建子目录功能继续保留。每版镜像使用独立 tag（当前为 `nas-post-office:0.1.0.0012`），升级后可核对“UPK 构建”。
-- `dist/upk/` 中保留 build 9、build 10、build 11 的历史安装包，仅作对照；新安装或升级请使用 `0.1.0.0012`，升级后在“设置 → 运行环境”确认 `UPK 构建 = 0.1.0.0012`。
+- `dist/upk/` 中保留 build 9、build 11 的历史安装包，仅作对照；新安装或升级请使用 `0.1.0.0012`，升级后在“设置 → 运行环境”确认 `UPK 构建 = 0.1.0.0012`。
 - 安装时需填写：共享文件夹（挂载为 `/shared`）、管理员口令（至少 8 位）。
 - 打开端口：`29090` → 容器 `8080`；安装后访问 `http://<NAS IP>:29090/admin/`。
 - 测试安装需要开启 UGOS Pro 的应用开发授权并放置 `ugdev.sig`，详见 [打包与安装说明](packaging/ugos/README.md)。

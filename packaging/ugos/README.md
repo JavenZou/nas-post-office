@@ -160,7 +160,7 @@ ugcli pack --arch all --build 12 --product-series all   # 同一 0.1.0 版本下
 # packaging/ugos/build_dir/pkgs/upk/
 ```
 
-本次打包使用 Linux 版 `ugcli 1.1.0.31` 在 `debian:bookworm-slim` 容器中执行，避免 Windows 文件系统丢失 Unix 权限：`/work` 内目录设为 `0755`、普通文件设为 `0644`，`ugcli check --path /work` 返回 `check passed`。`ugcli` 生成 `.upk` 时还会生成同名 `.product.json` 元数据文件。打包暂存目录不再保留旧版镜像 tar；`dist/upk/` 中保留的 build 9、build 10、build 11 安装包仅作历史对照。
+本次打包使用 Linux 版 `ugcli 1.1.0.31` 在 `debian:bookworm-slim` 容器中执行，避免 Windows 文件系统丢失 Unix 权限：`/work` 内目录设为 `0755`、普通文件设为 `0644`，`ugcli check --path /work` 返回 `check passed`。`ugcli` 生成 `.upk` 时还会生成同名 `.product.json` 元数据文件。打包暂存目录不再保留旧版镜像 tar；`dist/upk/` 中保留的 build 9、build 11 安装包仅作历史对照。
 
 ## 7. 测试验收建议
 

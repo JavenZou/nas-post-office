@@ -33,7 +33,7 @@
 - Dockerfile（`node:24-bookworm-slim` 多阶段构建，使用内置预编译的加密 SQLite 原生模块）、docker-compose.yml、健康检查、数据/共享目录卷映射。
 - 已在 Linux/amd64 Docker 29.6.2 上构建镜像并运行容器：管理员登录、创建投递箱、令牌生成、上传文件成功，文件落在 `/shared/Family/Uploads/<uuid>.jpg`，数据库与 WAL 位于 `/app/data`。
 - 已按官方 UGOS Pro Docker 应用文档建立 `packaging/ugos/` 工程：`project.yaml`、`rootfs_common/docker-compose.yaml`、256×256 图标、amd64/arm64 镜像 tar。
-- 已用官方 `ugcli 1.1.0.31` 校验（`ugcli check passed`）并在 Linux 容器内打包，生成 build 12 的 amd64、arm64 两个 `nasync` UPK（版本 `0.1.0.0012`，开发者/发布者为 Javen Zou），放在 `dist/upk/`；build 9、build 10、build 11 旧包保留作历史对照。
+- 已用官方 `ugcli 1.1.0.31` 校验（`ugcli check passed`）并在 Linux 容器内打包，生成 build 12 的 amd64、arm64 两个 `nasync` UPK（版本 `0.1.0.0012`，开发者/发布者为 Javen Zou），放在 `dist/upk/`；build 9、build 11 旧包保留作历史对照。
 - 打包参数：安装时选择主共享文件夹（挂载到 `/shared`）、最多 4 个可选额外文件夹（`EXTRA_DIR_1`–`EXTRA_DIR_4`，挂载到 `/ugapp-shared/extra-n`）、管理员口令、可选二维码公开地址（`PUBLIC_BASE_URL`）；应用端口映射 `29090:8080`；数据目录 `./data` → `/app/data`；平台可访问文件夹入口 `./shared` → `/ugapp-shared`。
 - 镜像 tag：`nas-post-office:0.1.0.0012`，随构建号递增；管理端设置页可通过 `POSTOFFICE_APP_BUILD` 显示当前构建号，便于确认升级后没有继续运行旧镜像。
 - build 12 帮助与署名：新增公开使用帮助文档 <https://github.com/JavenZou/nas-post-office/blob/main/docs/HELP.md> 并配置到 `i18n.help`；`author`、`publisher` 改为 `Javen Zou`，`official` 与 `publisher_link` 指向 GitHub 主页 <https://github.com/JavenZou>。界面主体与功能保持稳定版不变。
