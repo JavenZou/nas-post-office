@@ -1,0 +1,41 @@
+services:
+  postoffice:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: nas-post-office:0.1.0
+    container_name: nas-post-office
+    init: true
+    restart: unless-stopped
+    ports:
+      - "${POSTOFFICE_PORT:-8080}:8080"
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      POSTOFFICE_DATA_DIR: /app/data
+      POSTOFFICE_SHARED_ROOT: /shared
+      POSTOFFICE_PRIMARY_ROOT_LABEL: ${POSTOFFICE_PRIMARY_ROOT_LABEL:-}
+      POSTOFFICE_EXTRA_ROOTS_DIR: /ugapp-shared
+      POSTOFFICE_EXTRA_ROOT_1: ${POSTOFFICE_EXTRA_ROOT_1:-}
+      POSTOFFICE_EXTRA_ROOT_2: ${POSTOFFICE_EXTRA_ROOT_2:-}
+      POSTOFFICE_EXTRA_ROOT_3: ${POSTOFFICE_EXTRA_ROOT_3:-}
+      POSTOFFICE_EXTRA_ROOT_4: ${POSTOFFICE_EXTRA_ROOT_4:-}
+      POSTOFFICE_PUBLIC_BASE_URL: ${POSTOFFICE_PUBLIC_BASE_URL:-}
+      POSTOFFICE_PUBLIC_PORT: ${POSTOFFICE_PUBLIC_PORT:-}
+      POSTOFFICE_PUBLIC_SCHEME: ${POSTOFFICE_PUBLIC_SCHEME:-}
+      POSTOFFICE_ALLOW_EMBED: ${POSTOFFICE_ALLOW_EMBED:-0}
+      POSTOFFICE_FRAME_ANCESTORS: ${POSTOFFICE_FRAME_ANCESTORS:-}
+      POSTOFFICE_ADMIN_PASSWORD: ${POSTOFFICE_ADMIN_PASSWORD:-}
+      POSTOFFICE_SETUP_CODE: ${POSTOFFICE_SETUP_CODE:-}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+      POSTOFFICE_LOG_REQUESTS: ${POSTOFFICE_LOG_REQUESTS:-1}
+    volumes:
+      - ./data:/app/data
+      - ${POSTOFFICE_HOST_SHARED_DIR:-./shared}:/shared
+      # 可选的额外授权文件夹：宿主机目录的每个子文件夹会成为一个可选的共享文件夹
+      - ${POSTOFFICE_HOST_EXTRA_ROOTS_DIR:-./extra-roots}:/ugapp-shared
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/healthz').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3

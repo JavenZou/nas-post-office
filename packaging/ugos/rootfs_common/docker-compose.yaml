@@ -1,0 +1,38 @@
+services:
+  postoffice:
+    image: nas-post-office:0.1.0.0011
+    restart: always
+    network_mode: bridge
+    ports:
+      - "29090:8080"
+    environment:
+      - TZ=${TZ}
+      - POSTOFFICE_DATA_DIR=/app/data
+      - POSTOFFICE_SHARED_ROOT=/shared
+      # 主共享文件夹的显示名（取宿主机文件夹名，不再显示“主共享文件夹”）
+      - POSTOFFICE_PRIMARY_ROOT_LABEL=${SHARED_DIR}
+      # 平台应用设置中新授权文件夹的软链接目录（应用安装目录下 shared/）
+      - POSTOFFICE_EXTRA_ROOTS_DIR=/ugapp-shared
+      # 手机端绿联云 App 的网关 Host 自动转换为 NAS 直连端口 29090
+      - POSTOFFICE_PUBLIC_PORT=29090
+      - POSTOFFICE_PUBLIC_SCHEME=http
+      - POSTOFFICE_APP_BUILD=0.1.0.0011
+      # 额外可访问文件夹的显示名称（取宿主机文件夹名）
+      - POSTOFFICE_EXTRA_ROOT_1=${EXTRA_DIR_1}
+      - POSTOFFICE_EXTRA_ROOT_2=${EXTRA_DIR_2}
+      - POSTOFFICE_EXTRA_ROOT_3=${EXTRA_DIR_3}
+      - POSTOFFICE_EXTRA_ROOT_4=${EXTRA_DIR_4}
+      - POSTOFFICE_PUBLIC_BASE_URL=${PUBLIC_BASE_URL}
+      - POSTOFFICE_ADMIN_PASSWORD=${ADMIN_PASSWORD}
+    volumes:
+      # 数据库放在应用安装目录下的 data 子目录，不放在共享目录
+      - ./data:/app/data
+      # 安装时通过路径参数选择的共享文件夹；投递箱绑定其下的子文件夹
+      - ${SHARED_DIR}:/shared
+      # 应用设置里“可访问文件夹”的授权入口（平台维护的软链接目录）
+      - ./shared:/ugapp-shared
+      # 安装/配置时填写的额外可访问文件夹
+      - ${EXTRA_DIR_1}:/ugapp-shared/extra-1
+      - ${EXTRA_DIR_2}:/ugapp-shared/extra-2
+      - ${EXTRA_DIR_3}:/ugapp-shared/extra-3
+      - ${EXTRA_DIR_4}:/ugapp-shared/extra-4

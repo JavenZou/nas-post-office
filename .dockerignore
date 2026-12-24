@@ -1,0 +1,17 @@
+node_modules
+npm-debug.log
+.npm-cache
+data
+shared
+extra-roots
+packaging
+dist
+upk-tools
+tmp-*
+docs
+tests
+.git
+.gitignore
+.env
+.env.*
+*.log

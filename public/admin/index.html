@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173729">
+  <meta name="robots" content="noindex, nofollow">
+  <title>NAS 小邮局 · 管理端</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/base.css">
+  <link rel="stylesheet" href="/assets/admin.css">
+</head>
+<body class="admin-page">
+  <div class="app-shell auth-mode" id="appShell">
+    <aside class="sidebar" aria-label="管理导航">
+      <a class="side-brand" href="#/mailboxes">
+        <img src="/assets/logo.svg" alt="" width="38" height="38">
+        <span>
+          <strong>NAS 小邮局</strong>
+          <small>LOCAL POST · 管理端</small>
+        </span>
+      </a>
+      <nav class="nav" id="nav">
+        <a class="nav-item" href="#/mailboxes" data-route="mailboxes">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 4l8 5.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-9Z"/><path d="M4 10h16M9 20v-6h6v6"/></svg>
+          <span>投递箱</span>
+        </a>
+        <a class="nav-item" href="#/files" data-route="files">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H7a1.5 1.5 0 0 0-1.5 1.5v15A1.5 1.5 0 0 0 7 21h10a1.5 1.5 0 0 0 1.5-1.5V8.5L13 3Z"/><path d="M13 3v5.5h5.5M8.5 13h7M8.5 16.5h5"/></svg>
+          <span>文件</span>
+        </a>
+        <a class="nav-item" href="#/settings" data-route="settings">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06-2.4 2.4-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21h-3.4v-.51A1.7 1.7 0 0 0 10 18.93a1.7 1.7 0 0 0-1.87.34l-.06.06-2.4-2.4.06-.06A1.7 1.7 0 0 0 6.07 15a1.7 1.7 0 0 0-1.56-1.03H4v-3.4h.51A1.7 1.7 0 0 0 6.07 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06 2.4-2.4.06.06A1.7 1.7 0 0 0 10 5.07a1.7 1.7 0 0 0 1.03-1.56V3h3.4v.51A1.7 1.7 0 0 0 15.46 5a1.7 1.7 0 0 0 1.87-.34l.06-.06 2.4 2.4-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.56 1.03H21v3.4h-.04A1.7 1.7 0 0 0 19.4 15Z"/></svg>
+          <span>设置</span>
+        </a>
+        <a class="nav-item" href="#/audit" data-route="audit">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h8L19 7.5v12a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-15Z"/><path d="M14 3v4.5h4.5M8.5 12h6M8.5 15.5h6M8.5 9h2"/></svg>
+          <span>审计日志</span>
+        </a>
+      </nav>
+      <div class="side-foot">
+        <div class="side-note">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.2 2.7 7.7 7 9.5 4.3-1.8 7-5.3 7-9.5V6l-7-3Z"/><path d="m9 12 2.1 2.1L15 10"/></svg>
+          <span>默认本地运行<br>文件不会离开这台 NAS</span>
+        </div>
+        <div class="side-legal">
+          <a href="/privacy" target="_blank" rel="noopener">隐私政策</a>
+          <a href="/support" target="_blank" rel="noopener">技术支持</a>
+        </div>
+        <button class="side-logout" id="logoutBtn" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H6a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 6 20h4M15 8l4 4-4 4M19 12H9"/></svg>
+          退出管理端
+        </button>
+      </div>
+    </aside>
+
+    <main class="main" id="main">
+      <div id="authView" class="auth-view"></div>
+      <div id="consoleView" class="console-view hidden">
+        <header class="page-head" id="pageHead"></header>
+        <div id="view" class="view"></div>
+      </div>
+    </main>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="false"></div>
+  <div id="printArea" class="print-area" aria-hidden="true"></div>
+  <script type="module" src="/assets/admin.js"></script>
+</body>
+</html>

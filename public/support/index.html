@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <title>技术支持 · NAS 小邮局</title>
+  <link rel="stylesheet" href="/assets/base.css">
+  <link rel="stylesheet" href="/assets/legal.css">
+</head>
+<body class="legal-page">
+  <div class="legal-shell">
+    <header class="legal-topbar">
+      <a class="legal-brand" href="/admin/">
+        <span class="legal-brand-mark" aria-hidden="true">邮</span>
+        <span>NAS 小邮局</span>
+      </a>
+      <nav class="legal-nav" aria-label="页面导航">
+        <a href="/privacy">隐私政策</a>
+        <a href="/support" aria-current="page">技术支持</a>
+        <a href="/admin/">管理端</a>
+      </nav>
+    </header>
+
+    <main class="legal-card">
+      <h1>技术支持</h1>
+      <p class="legal-meta">最后更新：2026 年 12 月 24 日 · NAS 小邮局 v0.1.0（build 11） · 开发者/发布者：邹佳文</p>
+      <p class="legal-lead">这里汇总了安装、二维码、共享文件夹、安全设置和数据备份的常见问题。遇到问题时，请先确认当前运行的 UPK 构建号，再按下面的步骤排查，通常可以快速定位到平台配置、网络地址或浏览器兼容性。</p>
+
+      <div class="legal-summary">
+        <strong>联系与反馈前请先确认</strong>
+        <ul class="legal-list">
+          <li>在管理端进入“设置 → 运行环境”，确认 <span class="legal-code">UPK 构建</span> 是当前安装包的版本（build 11 为 <span class="legal-code">0.1.0.0011</span>）。</li>
+          <li>准备好 NAS 型号、UGOS 版本、Docker 套件版本、复现步骤和不含敏感信息的截图。</li>
+          <li>请勿发送管理员口令、二维码密钥、<span class="legal-code">secrets.key</span>、<span class="legal-code">postoffice.db</span> 或完整上传链接。</li>
+        </ul>
+      </div>
+
+      <section class="legal-section">
+        <h2>1. 反馈渠道</h2>
+        <div class="legal-contact-card">
+          <div>
+            <strong>应用中心反馈</strong>
+            <span>在绿联云应用中心打开 NAS 小邮局详情页，使用“反馈/技术支持”入口提交问题。</span>
+          </div>
+          <div>
+            <strong>开发期反馈</strong>
+            <span>开发/自测阶段可通过打包工程说明中的联系方式反馈给开发者邹佳文。</span>
+          </div>
+          <div>
+            <strong>内置帮助</strong>
+            <span>本页面和隐私政策页面可直接在应用内访问，无需登录。</span>
+          </div>
+        </div>
+        <p>提交问题时建议使用下面的模板：</p>
+        <ul class="legal-list">
+          <li>应用版本/UPK 构建：例如 0.1.0.0011（UPK 或 Docker 镜像）。</li>
+          <li>部署方式：Docker Compose / UPK / 本地运行；NAS 型号与架构。</li>
+          <li>UGOS、Docker、浏览器或绿联云 App 的版本。</li>
+          <li>问题现象、发生时间、操作步骤、预期结果。</li>
+          <li>是否使用了自定义“上传链接主机地址”或额外可访问文件夹。</li>
+        </ul>
+      </section>
+
+      <section class="legal-section">
+        <h2>2. 安装与启动</h2>
+        <div class="legal-faq">
+          <details open>
+            <summary>打开应用后管理端没有显示，或一直加载</summary>
+            <div class="faq-body">
+              <p>先确认应用处于运行状态，并直接访问 <span class="legal-code">http://&lt;NAS IP&gt;:29090/admin/</span>。UPK 的默认端口是 29090；Docker Compose 默认是 8080（由 <span class="legal-code">POSTOFFICE_PORT</span> 配置）。</p>
+              <p>当前版本使用 <span class="legal-code">open_type: tab</span>，会打开浏览器新标签页。UGOS 的 <span class="legal-code">inner</span> 桌面窗口需要应用提供桌面内嵌前端页面；官方 Docker 应用目录规范只允许 <span class="legal-code">icon.png</span> 与 <span class="legal-code">docker-compose.yaml</span>，无法提供该前端，因此把 Docker 应用设为 inner 时，窗口没有可加载的应用页面，会显示成系统桌面。从 build 9 起保持 tab 打开；如果需要真正内置窗口，需要另行制作原生应用版本。</p>
+            </div>
+          </details>
+          <details>
+            <summary>安装时提示需要授权/签名</summary>
+            <div class="faq-body">手动安装第三方 UPK 需要设备签名 <span class="legal-code">ugdev.sig</span> 和整机开发授权。请按 <a href="https://developer.ugnas.com/doc/tools/ugcli.html" target="_blank" rel="noopener">ugcli 使用指南</a> 完成授权后再安装。</div>
+          </details>
+          <details>
+            <summary>升级后仍显示旧界面或旧构建号</summary>
+            <div class="faq-body">到“设置 → 运行环境”检查“UPK 构建”。每个版本使用独立镜像 tag；如果仍显示旧版本，说明平台没有切换到新镜像。请重新安装匹配架构的 UPK，或停止后重新启动应用。</div>
+          </details>
+        </div>
+      </section>
+
+      <section class="legal-section">
+        <h2>3. 共享文件夹与目录浏览</h2>
+        <div class="legal-faq">
+          <details open>
+            <summary>创建投递箱时看不到共享文件夹或子目录</summary>
+            <div class="faq-body">
+              <p>点击“存放位置”后，顶部下拉框会列出主共享文件夹和额外可访问文件夹。下拉框只显示真实文件夹名，会自动隐藏 <span class="legal-code">volume1</span> 这类整卷目录、<span class="legal-code">#recycle</span> 等 <span class="legal-code">#</span> 开头系统目录，并按文件夹名去重。</p>
+              <p>如果看到的列表为空，检查安装时的 SHARED_DIR，以及 <span class="legal-code">EXTRA_DIR_1</span>–<span class="legal-code">EXTRA_DIR_4</span> 是否填写了正确路径；必要时重启应用。</p>
+            </div>
+          </details>
+          <details>
+            <summary>新增了额外可访问文件夹，但列表中仍没有</summary>
+            <div class="faq-body">在 UGOS 应用配置页确认路径保存成功并重启应用。也可以尝试使用 <span class="legal-code">allow_add_access_path</span> 对应的平台“可访问文件夹”入口。若仍显示“不可用”，说明容器当前无法读取该路径，请记录平台返回的配置和截图反馈。</div>
+          </details>
+          <details>
+            <summary>额外可访问文件夹只能新增、不能删除</summary>
+            <div class="faq-body">这些是 UGOS 根据安装参数生成的路径控件，应用无法改变平台控件的增删行为。可在应用配置中清空对应路径后保存并重启；如果当前 UGOS 版本没有显示删除/清空按钮，需要在重新安装时把对应项留空。若平台仍强制保留旧值，请把配置页截图发给开发者确认平台行为。</div>
+          </details>
+          <details>
+            <summary>目录浏览器看不到某个文件夹</summary>
+            <div class="faq-body">以 <span class="legal-code">.</span> 开头的隐藏目录、以 <span class="legal-code">#</span> 开头的系统目录（如 <span class="legal-code">#recycle</span>）、<span class="legal-code">.postoffice</span> 应用保留目录和符号链接目录不会显示，也不能作为投递箱目标。新子目录可以在当前目录下方输入名称后点“在此新建”，保存投递箱时自动创建。</div>
+          </details>
+        </div>
+      </section>
+
+      <section class="legal-section">
+        <h2>4. 二维码扫码</h2>
+        <div class="legal-faq">
+          <details open>
+            <summary>手机扫码提示“请使用 PC 浏览器或者绿联云客户端访问”</summary>
+            <div class="faq-body">
+              <p>这是二维码里写入了手机端绿联云 App 的入口地址时，系统对手机浏览器的拦截。当前版本默认把二维码地址指向“当前主机名 + 应用端口 29090”的直连地址；仍被拦截时，请在安装参数的“二维码上传地址”或管理端“设置 → 上传链接主机地址”填写 <span class="legal-code">http://&lt;NAS局域网IP&gt;:29090</span>（或可用的 HTTPS 域名），保存后重新生成二维码。</p>
+              <p>旧二维码不会自动更新，必须重新生成。</p>
+            </div>
+          </details>
+          <details>
+            <summary>二维码关闭后还能再次显示吗</summary>
+            <div class="faq-body">可以。build 7 起，二维码历史记录中有“显示二维码”按钮，可再次复制、下载或打印；令牌密钥仍然不保存明文。build 7 之前生成的旧令牌使用随机密钥，无法恢复，需要撤销后重新生成。</div>
+          </details>
+          <details>
+            <summary>二维码页面打不开或上传失败</summary>
+            <div class="faq-body">检查手机与 NAS 是否在同一网络、是否允许访问 29090 端口、二维码是否已过期/撤销/使用。上传失败时页面会显示具体原因（大小、类型、配额、存储空间、限流等）。如使用 HTTPS，确认反向代理关闭请求缓冲、调大超时并正确传递 <span class="legal-code">X-Forwarded-*</span>，同时在应用环境设置 <span class="legal-code">TRUST_PROXY=1</span>。</div>
+          </details>
+        </div>
+      </section>
+
+      <section class="legal-section">
+        <h2>5. 安全、数据库与备份</h2>
+        <div class="legal-faq">
+          <details open>
+            <summary>管理员口令是明文保存的吗？</summary>
+            <div class="faq-body">不是。管理员口令使用随机盐和 scrypt 计算，数据库只保存哈希、盐和参数，口令本身不写入数据库、日志或备份文件。</div>
+          </details>
+          <details>
+            <summary>数据库文件加密了吗？</summary>
+            <div class="faq-body">
+              <p>build 8 起，数据库使用支持加密的 SQLite 驱动保存，文件不再以明文 SQLite 形式落盘。旧版本的明文数据库在首次启动 build 8 或更高版本时会自动迁移为加密数据库。</p>
+              <p>加密密钥保存在应用数据目录的 <span class="legal-code">secrets.key</span> 中，文件权限限制为仅运行用户可读写。请同时备份数据库和 <span class="legal-code">secrets.key</span>；只恢复数据库而丢失密钥文件将无法打开数据。</p>
+            </div>
+          </details>
+          <details>
+            <summary>如何备份和恢复？</summary>
+            <div class="faq-body">备份整个应用数据目录（数据库文件、<span class="legal-code">secrets.key</span> 和其他数据文件）以及授权共享文件夹中的文件。恢复时把应用数据目录和共享文件夹恢复到原路径，并确认运行用户对它们有读写权限。不要把 <span class="legal-code">secrets.key</span> 和数据库分开交给不同的人保管。</div>
+          </details>
+          <details>
+            <summary>升级 build 8 或更高版本后还能降级回旧版本吗？</summary>
+            <div class="faq-body">不建议降级。数据库完成加密迁移后，旧版本无法打开加密数据库。如需回退，请先完整备份数据目录，并保留旧版本安装包和升级前的数据备份。</div>
+          </details>
+          <details>
+            <summary>发现安全问题怎么办？</summary>
+            <div class="faq-body">请通过应用中心反馈入口联系开发者，说明受影响版本、复现步骤和影响范围。请不要在公开渠道贴出管理员口令、二维码密钥、<span class="legal-code">secrets.key</span> 或数据库文件。</div>
+          </details>
+        </div>
+      </section>
+
+      <section class="legal-section">
+        <h2>6. 日志与诊断信息</h2>
+        <p>应用会输出脱敏的启动、错误和访问日志。排查问题时，请在 UGOS 应用日志或 Docker 日志中查看最近的错误信息，并提供以下内容会有助于定位：</p>
+        <ul class="legal-list">
+          <li>出问题的时间点和操作步骤。</li>
+          <li>管理端“设置 → 运行环境”中的版本、UPK 构建、共享授权目录和应用数据目录。</li>
+          <li>上传接口返回的状态码和错误码（例如 <span class="legal-code">FILE_TOO_LARGE</span>、<span class="legal-code">ROOT_UNAVAILABLE</span>）。</li>
+          <li>不含密钥的二维码链接前缀（只保留到 <span class="legal-code">/u/</span> 即可）。</li>
+        </ul>
+        <p>请再次确认：不要提供管理员口令、二维码密钥、完整的带 <span class="legal-code">#</span> 链接、<span class="legal-code">secrets.key</span> 或数据库文件。</p>
+      </section>
+
+      <section class="legal-section">
+        <h2>7. 隐私政策</h2>
+        <p>关于我们处理哪些信息、保存多久、如何共享和保护，请阅读内置的 <a href="/privacy">隐私政策</a>。该页面同样无需登录即可访问。</p>
+      </section>
+    </main>
+
+    <footer class="legal-footer">
+      <span>NAS 小邮局 · 默认本地运行，文件不离开这台 NAS</span>
+      <span><a href="/privacy">隐私政策</a> · <a href="/admin/">返回管理端</a></span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,136 @@
+spec_version: "2.1"
+# 说明：这是测试/自测阶段使用的 app_id。正式上架前可改为你自己的正式 ID；
+# 一旦上架，app_id 不可再修改。
+app_id: com.personal.naspostoffice.app
+version: 0.1.0
+
+# 公开可访问的隐私政策与技术支持链接（GitHub 仓库中的公开文档）：
+privacy_policy_link:
+  - https://github.com/JavenZou/nas-post-office/blob/main/docs/PRIVACY.md
+technical_support_link:
+  - https://github.com/JavenZou/nas-post-office/blob/main/docs/SUPPORT.md
+
+support_arch:
+  - amd64
+  - arm64
+product_series:
+  - nasync
+supports:
+  - app
+  - pc
+
+is_docker_app: true
+only_admin: false
+# 允许用户在应用设置中新增“可访问文件夹”（个人文件夹/共享文件夹）
+allow_add_access_path: true
+# 浏览器直接访问应用自身 HTTP 服务的端口，管理端与上传页都由应用提供。
+port: 29090
+# Docker 应用没有 rootfs_common/www 前端目录（官方规范只允许 icon.png 与 docker-compose.yaml），
+# 设置 inner 时 UGOS 桌面窗口没有可加载的应用前端，会落到桌面界面；因此保持 tab。
+open_type: tab
+tag_types:
+  - utility
+
+# Docker 应用未声明动态端口；1.13.0.0000 / 1.7.0.0000 为官方 Docker 应用示例中的最低版本。
+depend_fw_version: "1.13.0.0000"
+depend_docker_version: "1.7.0.0000"
+
+parameters:
+  - key: SHARED_DIR
+    type: path
+    required: true
+    changeable: false
+    i18n:
+      en-US:
+        name: Shared folder for received files
+        description: Choose one shared folder. Each mailbox is a subfolder under it. The app only accesses files inside this folder.
+      zh-CN:
+        name: 文件接收目录（共享文件夹）
+        description: 选择一个共享文件夹；投递箱绑定其中的子文件夹。应用只会读写这个目录内的文件。
+
+  - key: EXTRA_DIR_1
+    type: path
+    required: false
+    changeable: true
+    i18n:
+      en-US:
+        name: Extra accessible folder 1 (optional)
+        description: Add another shared folder that can be selected when creating a mailbox. You can leave it empty.
+      zh-CN:
+        name: 额外可访问文件夹 1（可选）
+        description: 再添加一个共享文件夹，创建投递箱时可作为“共享文件夹”选择。不需要可留空；安装后也可在应用配置中修改。
+
+  - key: EXTRA_DIR_2
+    type: path
+    required: false
+    changeable: true
+    i18n:
+      en-US:
+        name: Extra accessible folder 2 (optional)
+        description: Add another shared folder that can be selected when creating a mailbox. You can leave it empty.
+      zh-CN:
+        name: 额外可访问文件夹 2（可选）
+        description: 再添加一个共享文件夹，创建投递箱时可作为“共享文件夹”选择。不需要可留空；安装后也可在应用配置中修改。
+
+  - key: EXTRA_DIR_3
+    type: path
+    required: false
+    changeable: true
+    i18n:
+      en-US:
+        name: Extra accessible folder 3 (optional)
+        description: Add another shared folder that can be selected when creating a mailbox. You can leave it empty.
+      zh-CN:
+        name: 额外可访问文件夹 3（可选）
+        description: 再添加一个共享文件夹，创建投递箱时可作为“共享文件夹”选择。不需要可留空；安装后也可在应用配置中修改。
+
+  - key: EXTRA_DIR_4
+    type: path
+    required: false
+    changeable: true
+    i18n:
+      en-US:
+        name: Extra accessible folder 4 (optional)
+        description: Add another shared folder that can be selected when creating a mailbox. You can leave it empty.
+      zh-CN:
+        name: 额外可访问文件夹 4（可选）
+        description: 再添加一个共享文件夹，创建投递箱时可作为“共享文件夹”选择。不需要可留空；安装后也可在应用配置中修改。
+
+  - key: PUBLIC_BASE_URL
+    type: string
+    required: false
+    changeable: true
+    max_length: 2048
+    i18n:
+      en-US:
+        name: Public upload base URL (optional)
+        description: For example http://192.168.1.10:29090 or https://nas.example.com. Leave empty to let the app derive the direct address automatically. Used to generate QR codes reachable from phones.
+      zh-CN:
+        name: 二维码上传地址（可选）
+        description: 例如 http://192.168.1.10:29090 或 https://nas.example.com。留空时应用自动推断应用直连地址。手机扫码时应能访问这个地址。
+
+  - key: ADMIN_PASSWORD
+    type: password
+    required: true
+    changeable: false
+    min_length: 8
+    max_length: 128
+    i18n:
+      en-US:
+        name: Admin password
+        description: At least 8 characters. Used to sign in to the management page. It can be changed later in the app settings.
+      zh-CN:
+        name: 管理员口令
+        description: 至少 8 位，用于登录管理端。安装后也可以在管理端“设置”中修改。
+
+i18n:
+  en-US:
+    name: NAS Post Office
+    description: Scan a QR code to send photos, videos and documents to a mailbox on your NAS. No account or app installation is required. Files stay local unless you explicitly enable an external service.
+    author: 邹佳文
+    publisher: 邹佳文
+  zh-CN:
+    name: NAS 小邮局
+    description: 扫码即可向 NAS 投递箱上传照片、视频和文档，无需注册账号或安装 App。默认纯本地运行，文件保存在你授权的共享文件夹中。
+    author: 邹佳文
+    publisher: 邹佳文
