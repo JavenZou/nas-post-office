@@ -55,15 +55,15 @@
           <img src="/assets/logo.svg" alt="" width="42" height="42">
           <div>
             <strong>NAS 小邮局</strong>
-            <span>首次使用确认</span>
+            <span>隐私与信任</span>
           </div>
         </div>
-        <h2 id="privacyGateTitle">使用前，请先阅读隐私政策</h2>
-        <p id="privacyGateDesc" class="privacy-gate-lead">这是一个默认运行在你自己 NAS 上的本地文件投递应用。在进入<span data-privacy-surface></span>前，请先了解以下数据处理方式：</p>
+        <h2 id="privacyGateTitle">开始之前，请了解这件事。</h2>
+        <p id="privacyGateDesc" class="privacy-gate-lead">NAS 小邮局由一台私人 NAS 提供文件投递服务。进入<span data-privacy-surface></span>前，请确认你了解文件会去哪里、谁能查看。</p>
         <ul class="privacy-gate-points">
-          <li><strong>文件留在本地</strong><span>你上传的文件只保存在管理员指定的 NAS 共享文件夹，不经过开发者或第三方云服务。</span></li>
-          <li><strong>不接入追踪</strong><span>应用不使用统计、广告或追踪 SDK；只在本地保存维持服务所必需的账号、上传与安全记录。</span></li>
-          <li><strong>由你决定是否同意</strong><span>点击“同意并继续”后，本浏览器会保存所同意的政策版本和确认时间；这些信息不会上传。</span></li>
+          <li><strong>文件保存在哪里？</strong><span>你选择的文件会保存到这台私人 NAS 的授权共享文件夹，不经过开发者或第三方云服务。</span></li>
+          <li><strong>谁可以查看文件？</strong><span>拥有管理权限的 NAS 管理员可以查看和管理投递的文件。请不要上传密码、证件或其他不适合分享的敏感信息。</span></li>
+          <li><strong>由你决定是否继续</strong><span>应用不使用统计、广告或追踪 SDK。点击同意后，本浏览器会保存政策版本与确认时间，这些信息不会上传。</span></li>
         </ul>
         <div class="privacy-gate-links">
           <a href="/privacy" target="_blank" rel="noopener">阅读完整《隐私政策》</a>
@@ -71,22 +71,24 @@
           <a href="/support" target="_blank" rel="noopener">查看技术支持</a>
         </div>
         <div class="privacy-gate-actions" data-privacy-actions>
-          <button class="btn btn-primary privacy-gate-primary" type="button" data-privacy-agree>同意并继续</button>
+          <button class="btn btn-primary privacy-gate-primary" type="button" data-privacy-agree>我已了解，继续</button>
           <button class="btn btn-secondary privacy-gate-secondary" type="button" data-privacy-decline>暂不同意</button>
         </div>
         <div class="privacy-gate-denied hidden" data-privacy-denied role="status">
-          <p>你选择了暂不同意。未同意前无法继续进入<span data-privacy-surface></span>；你可以先阅读隐私政策、关闭本页，或重新选择。</p>
+          <p>你选择了暂不同意。未同意前无法进入<span data-privacy-surface></span>；你可以先阅读完整的隐私政策、关闭本页，或重新选择。</p>
           <div class="privacy-gate-actions">
             <button class="btn btn-primary privacy-gate-primary" type="button" data-privacy-retry>重新选择</button>
             <a class="btn btn-secondary privacy-gate-secondary" href="/privacy" target="_blank" rel="noopener">阅读隐私政策</a>
           </div>
         </div>
-        <p class="privacy-gate-foot">未同意前，无法进入<span data-privacy-surface></span>或使用其核心功能。</p>
+        <p class="privacy-gate-foot">请仅在你信任此投递入口及其管理者的情况下继续。完整的处理方式与保存期限见《隐私政策》。</p>
       </section>`;
 
     for (const el of gate.querySelectorAll('[data-privacy-surface]')) {
       el.textContent = surface;
     }
+    const isUploader = surface.includes('投递');
+    gate.querySelector('[data-privacy-agree]').textContent = isUploader ? '我已了解，继续投递' : '我已了解，进入管理端';
 
     const actions = gate.querySelector('[data-privacy-actions]');
     const denied = gate.querySelector('[data-privacy-denied]');

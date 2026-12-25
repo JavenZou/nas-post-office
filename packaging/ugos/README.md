@@ -1,17 +1,18 @@
 # UGOS Pro / UPK 打包产物与安装说明
 
-本目录是 NAS 小邮局 的 UGOS Pro Docker 应用打包工程；当前 build 13 的测试安装包已复制到仓库根目录的 `dist/upk/`。
+本目录是 NAS 小邮局 的 UGOS Pro Docker 应用打包工程；当前 build 14 的测试安装包已复制到仓库根目录的 `dist/upk/`。
 
 ## 1. 产物
 
 | 文件 | 架构 | 大小 | 适用 |
 |---|---|---|---|
-| `dist/upk/amd64_nasync_com.personal.naspostoffice.app_0.1.0.0013.upk` | amd64 | 约 95.6 MB | Intel/AMD x86_64 NAS（大多数绿联 NAS） |
-| `dist/upk/arm64_nasync_com.personal.naspostoffice.app_0.1.0.0013.upk` | arm64 | 约 95.2 MB | ARM64 NAS |
-| `dist/upk/SHA256SUMS.txt` | — | — | 当前 build 13 与保留的历史 UPK 的 SHA-256 |
+| `dist/upk/amd64_nasync_com.personal.naspostoffice.app_0.1.0.0014.upk` | amd64 | 约 95.6 MB | Intel/AMD x86_64 NAS（大多数绿联 NAS） |
+| `dist/upk/arm64_nasync_com.personal.naspostoffice.app_0.1.0.0014.upk` | arm64 | 约 95.2 MB | ARM64 NAS |
+| `dist/upk/SHA256SUMS.txt` | — | — | 当前 build 14 与保留的历史 UPK 的 SHA-256 |
 
 - 应用 ID（测试占位）：`com.personal.naspostoffice.app`
-- 版本：`0.1.0.0013`（`version: 0.1.0` + `--build 13`）；镜像 tag 为 `nas-post-office:0.1.0.0013`
+- 版本：`0.1.0.0014`（`version: 0.1.0` + `--build 14`）；镜像 tag 为 `nas-post-office:0.1.0.0014`
+- build 14 更新（界面重设计）：按 GPT 的 Modern Postal Utility 提案重构 tokens 与界面，包括管理端浅色侧栏、登录页、投递箱卡片、手机上传页与隐私确认层的信任文案；业务 API、数据库和固定端口不变。
 - build 13 更新（合规与端口复核）：按绿联官方要求补齐 `license_agreement_link`（[docs/LICENSE.md](../../docs/LICENSE.md)）与 `source_code_link`（项目仓库）；隐私政策、技术支持页面完善邮箱与 GitHub Issues 渠道，文档与内置页面同步；管理端和上传页新增首次使用隐私政策确认，用户主动同意前不初始化核心流程；对照官方文档确认 Docker 应用不支持 `dynamic_port`，继续使用固定端口 `29090` + `open_type: tab`。
 - build 12 更新：新增公开使用帮助 `docs/HELP.md` 并配置到 `i18n.help`；`i18n.author` 与 `i18n.publisher` 改为 `Javen Zou`，`i18n.official` 与 `i18n.publisher_link` 指向 <https://github.com/JavenZou>；界面主体与功能不变。
 - build 11 更新：GitHub 账号登录名改为 `JavenZou`，项目迁入独立公开仓库 <https://github.com/JavenZou/nas-post-office>；`project.yaml` 的隐私政策、技术支持链接改为该项目仓库 `docs/` 下文档；界面与功能保持不变。
@@ -66,7 +67,7 @@
 - 应用中心入口（`open_type: tab`，浏览器新标签页打开）：通常为 `http://<NAS IP>:29090/`，会跳到管理端。
 - 直接访问管理端：`http://<NAS IP>:29090/admin/`
 - 使用安装时设置的管理员口令登录。
-- **确认升级生效**：进入“设置 → 运行环境”，确认 `UPK 构建` 显示为 `0.1.0.0013`，并确认“数据库加密”为已启用。如果仍显示旧构建或没有该行，说明运行的是旧镜像/旧安装包。
+- **确认升级生效**：进入“设置 → 运行环境”，确认 `UPK 构建` 显示为 `0.1.0.0014`，并确认“数据库加密”为已启用。如果仍显示旧构建或没有该行，说明运行的是旧镜像/旧安装包。
 - **数据库与密钥**：build 8 起数据库使用加密 SQLite；旧版明文数据库首次启动时自动迁移。请同时备份应用数据目录的 `postoffice.db` 与 `secrets.key`；丢失 `secrets.key` 将无法打开数据库。升级后不要直接降级回旧版本。
 - **内置隐私/技术支持页面**：`/privacy` 与 `/support` 无需登录即可访问；管理端侧栏和上传页页脚也提供入口。`project.yaml` 已配置公开的 `privacy_policy_link`、`technical_support_link`、`license_agreement_link` 与 `source_code_link`，公开页面可在 GitHub 直接查阅。
 - 上传者扫码地址由管理端生成二维码。测试包已设置 `POSTOFFICE_PUBLIC_PORT=29090` / `POSTOFFICE_PUBLIC_SCHEME=http`：未填写“上传链接主机地址”时，二维码会自动使用**当前请求主机名 + 直连端口 29090**，不再复用绿联云 App 的网关入口地址。
@@ -139,23 +140,23 @@ packaging/ugos/
 ├── rootfs_common/
 │   ├── icon.png
 │   └── docker-compose.yaml
-├── rootfs_amd64/images/nas-post-office-0.1.0.0013.tar
-└── rootfs_arm64/images/nas-post-office-0.1.0.0013.tar
+├── rootfs_amd64/images/nas-post-office-0.1.0.0014.tar
+└── rootfs_arm64/images/nas-post-office-0.1.0.0014.tar
 ```
 
 依赖工具：官方 [ugcli](https://developer.ugnas.com/doc/tools/ugcli.html)（本仓库开发时使用 v1.1.0.31）、Docker Buildx。
 
 ```bash
 # 1) 构建并导出镜像（容器内镜像 tag 必须与 compose 一致）
-docker buildx build --platform linux/amd64 -t nas-post-office:0.1.0.0013 --load .
-docker save -o packaging/ugos/rootfs_amd64/images/nas-post-office-0.1.0.0013.tar nas-post-office:0.1.0.0013
+docker buildx build --platform linux/amd64 -t nas-post-office:0.1.0.0014 --load .
+docker save -o packaging/ugos/rootfs_amd64/images/nas-post-office-0.1.0.0014.tar nas-post-office:0.1.0.0014
 
-docker buildx build --platform linux/arm64 -t nas-post-office:0.1.0.0013 --load .
-docker save -o packaging/ugos/rootfs_arm64/images/nas-post-office-0.1.0.0013.tar nas-post-office:0.1.0.0013
+docker buildx build --platform linux/arm64 -t nas-post-office:0.1.0.0014 --load .
+docker save -o packaging/ugos/rootfs_arm64/images/nas-post-office-0.1.0.0014.tar nas-post-office:0.1.0.0014
 
 # 2) 校验并打包（建议在 Linux 上运行 ugcli，以保留 Unix 权限）
 ugcli check --path packaging/ugos
-ugcli pack --arch all --build 13 --product-series all   # 同一 0.1.0 版本下构建号必须递增（当前已到 13）
+ugcli pack --arch all --build 14 --product-series all   # 同一 0.1.0 版本下构建号必须递增（当前已到 14）
 
 # 3) 输出
 # packaging/ugos/build_dir/pkgs/upk/
@@ -167,7 +168,7 @@ ugcli pack --arch all --build 13 --product-series all   # 同一 0.1.0 版本下
 
 - [ ] 在目标 NAS 上完成 `ugdev.sig` 和设备授权。
 - [ ] 用与 NAS 架构匹配的 UPK 手动安装，填写主共享文件夹、管理员口令，并按需填写额外可访问文件夹和二维码上传地址。
-- [ ] 打开 `http://<NAS IP>:29090/admin/`，用管理员口令登录；到“设置 → 运行环境”确认 `UPK 构建` 为 `0.1.0.0013`。
+- [ ] 打开 `http://<NAS IP>:29090/admin/`，用管理员口令登录；到“设置 → 运行环境”确认 `UPK 构建` 为 `0.1.0.0014`。
 - [ ] 创建投递箱：点击“存放位置”确认能看到共享文件夹和子目录，生成普通二维码。
 - [ ] 手机扫码上传图片/视频/文档，确认进度、成功页、文件出现在共享文件夹。
 - [ ] 测试一次性二维码：成功后完成/自动结束，再次扫码应提示已使用。

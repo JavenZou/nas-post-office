@@ -1,8 +1,18 @@
 # 自测报告
 
-- 版本：v0.1.0（基线报告为 build 9，测试日期 2026-12-23；build 13 增量验证见下方）
+- 版本：v0.1.0（基线报告为 build 9，测试日期 2026-12-23；build 14 增量验证见下方）
 - 测试环境：Windows（DSH 工作区）；Node.js v24.18.0；npm 12.0.1；Docker 29.6.2 (linux/amd64)；Microsoft Edge（首用确认交互走查）
-- 代码状态：当前构建 **0.1.0.0013**（build 13）：补齐许可协议/源码等合规元数据与联系方式，新增首次使用隐私政策确认；`npm test` 24 项全部通过；amd64/arm64 镜像构建成功；新版双架构 UPK 已生成。
+- 代码状态：当前构建 **0.1.0.0014**（build 14）：应用 GPT「Modern Postal Utility」界面重构，保留 build 13 的合规元数据与首次隐私确认；`npm test` 24 项全部通过；界面走查与容器/UPK 打包验证见下方。
+
+## build 14 增量验证（2026-12-25）
+
+- 界面范围：应用 GPT 的 Modern Postal Utility 提案，重设全局色彩/字体/圆角/阴影 tokens；管理端由深色装饰侧栏改为浅色工具型导航，登录页改为 20px 桌面卡片与无衬线标题；投递箱卡片仅保留状态、文件数、有效二维码和单文件上限，二维码为主操作，编辑/停用/删除降级为文本操作；二维码弹窗增加「投递凭证」引导；上传页移除大面积纸张纹理与渐变，统一米白/深绿/邮票红；隐私确认改用「文件保存在哪里 / 谁可以查看 / 由你决定」的信任说明。原有 API、功能、数据库、长辈模式不变。
+- 自动化：`npm test` 24/24 通过；新增对 build 14、隐私确认页面、脚本引用的断言通过；`node --check` 检查 admin.js / upload.js / privacy-consent.js。
+- 浏览器走查：Edge 下核对新登录页、隐私确认、空状态、两张示例投递箱卡片、新建投递箱弹窗、有效二维码的手机上传页；页面样式与交互正常，二维码与投递链接由真实 API 生成。修正了首轮登录页主标题末字孤行（缩小标题字号），复查已正常两行显示。
+- 镜像：`docker buildx build --platform linux/amd64` 与 `linux/arm64` 均基于最终源码构建 `nas-post-office:0.1.0.0014`，分别导出到 `packaging/ugos/rootfs_{amd64,arm64}/images/nas-post-office-0.1.0.0014.tar`（96,358,912 / 96,158,720 字节）。amd64 镜像启动冒烟：管理员登录成功，`/api/admin/me` 返回 `appBuild=0.1.0.0014`、`databaseEncrypted=true`；从镜像请求 `/assets/admin.css`、`/assets/admin.js`、`/assets/upload.css`、`/assets/privacy-consent.js`、`/privacy`，确认包含 build 14 标识、浅色侧栏、新卡片模板、上传页主题、信任向确认文案及 build 14 隐私页。
+- UPK（build 14）：在 `debian:bookworm-slim` 容器内使用官方 Linux 版 `ugcli 1.1.0.31` 执行 `ugcli check --path /work`（**check passed**）与 `ugcli pack --arch all --build 14 --product-series all`，生成 amd64/arm64 两个 `nasync` UPK。双架构 `.product.json`：`version=0.1.0.0014`、`appId=com.personal.naspostoffice.app`、`productSeries=nasync`、`isDockerApp=true`、固定 `port=29090`、`openType=tab`、无动态端口；隐私政策、许可协议、源码、技术支持、使用帮助链接与 `Javen Zou` 作者/发布者字段均保留。
+- 产物：`amd64_nasync_com.personal.naspostoffice.app_0.1.0.0014.upk`（95,586,654 字节，SHA-256 `b1978787649a725286f6f6d579508110be782ae7921e5709aa6c494ac5088a1f`）；`arm64_nasync_com.personal.naspostoffice.app_0.1.0.0014.upk`（95,211,329 字节，SHA-256 `7279b290313164ce5b9063b1f92923058e747d2386ca4823dce80f8f924674a5`）。已复制至 `dist/upk/`，SHA256SUMS 全部校验通过。
+- **仍需人工确认**：真实 NAS 安装/升级与设备签名；正式 app_id；各平台上架材料。未把界面走查等同于所有业务弹窗的穷尽回归（API 回归 24/24 通过，原有业务逻辑未改）。
 
 ## build 13 增量验证（2026-12-25）
 

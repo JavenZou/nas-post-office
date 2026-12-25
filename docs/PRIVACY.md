@@ -1,6 +1,6 @@
 # NAS 小邮局隐私政策
 
-最后更新：2026 年 12 月 25 日 · 适用于 NAS 小邮局 v0.1.0（build 13）
+最后更新：2026 年 12 月 25 日 · 适用于 NAS 小邮局 v0.1.0（build 14）
 
 > 本政策同时发布在应用内的 `/privacy` 页面，并与仓库中的 [`public/privacy/index.html`](../public/privacy/index.html) 保持一致。本文件说明应用默认运行方式下的数据处理实践，不构成法律意见。
 

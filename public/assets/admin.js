@@ -344,12 +344,12 @@ function showAuth(mode, message = '') {
           <span>NAS 小邮局</span>
         </div>
         <div>
-          <h1>让家人朋友，<br>把文件<em>寄到 NAS</em>。</h1>
-          <p>投递者不用注册账号，不用安装 App，也不用拥有 NAS。扫一扫二维码，选好文件就能送达。</p>
+          <h1>让每一次投递，<br>都像寄出一封<em>可信的信</em>。</h1>
+          <p>一个运行在私人 NAS 上的文件投递入口。家人朋友不用注册账号，也不用安装 App，扫码就能把文件送达。</p>
           <ul class="auth-points">
-            <li>每个家庭成员都有独立的投递箱</li>
-            <li>支持一次性二维码与自动过期清理</li>
-            <li>默认本地运行，文件不离开这台 NAS</li>
+            <li>管理员为不同用途创建独立投递箱</li>
+            <li>二维码可设有效期、一次性使用与自动清理</li>
+            <li>文件只保存在这台 NAS 的授权共享文件夹</li>
           </ul>
         </div>
         <div class="eyebrow" style="color:#e7c68b">LOCAL FIRST · PRIVATE BY DEFAULT</div>
@@ -571,27 +571,27 @@ function mailboxCardHtml(mailbox) {
   const active = mailbox.status === 'active';
   return `
     <article class="mailbox-card" data-mailbox-id="${esc(mailbox.id)}">
-      <div class="mailbox-top">
-        <div>
-          <h3 class="mailbox-name">${esc(mailbox.name)}</h3>
-          <div class="mailbox-target">${icon('folder')} ${esc(mailbox.rootName || '主共享文件夹')} / ${esc(mailbox.targetDir)}</div>
+      <div class="mailbox-head">
+        <div class="mailbox-identity">
+          <span class="mailbox-icon" aria-hidden="true">${icon('inbox')}</span>
+          <div class="mailbox-title-wrap">
+            <h3 class="mailbox-name">${esc(mailbox.name)}</h3>
+            <div class="mailbox-target">${esc(mailbox.rootName || '主共享文件夹')} / ${esc(mailbox.targetDir)}</div>
+          </div>
         </div>
-        <span class="badge ${active ? 'badge-green' : 'badge-gray'}"><span class="dot"></span>${active ? '启用中' : '已停用'}</span>
+        <span class="badge ${active ? 'badge-green' : 'badge-gray'}"><span class="dot"></span>${active ? '正在接收' : '已暂停'}</span>
       </div>
-      <dl class="mailbox-meta">
-        <div><dt>有效文件</dt><dd>${mailbox.fileCount} 个${mailbox.recycleCount ? ` · 回收站 ${mailbox.recycleCount}` : ''}</dd></div>
-        <div><dt>有效二维码</dt><dd>${mailbox.activeTokenCount} 张</dd></div>
-        <div><dt>单文件上限</dt><dd>${esc(fmtBytes(mailbox.maxFileSize))}</dd></div>
-        <div><dt>单令牌累计</dt><dd>${esc(fmtBytes(mailbox.maxTokenTotal))}</dd></div>
-        <div><dt>默认保存</dt><dd>${mailbox.defaultExpireDays} 天</dd></div>
-        <div><dt>一次性二维码</dt><dd>${mailbox.oneTimeEnabled ? '已开启' : '未开启'}</dd></div>
-      </dl>
+      <div class="mailbox-summary">
+        <div><strong>${mailbox.fileCount}</strong><span>有效文件${mailbox.recycleCount ? ` · 回收站 ${mailbox.recycleCount}` : ''}</span></div>
+        <div><strong>${mailbox.activeTokenCount}</strong><span>有效二维码</span></div>
+        <div><strong>${esc(fmtBytes(mailbox.maxFileSize))}</strong><span>单文件上限</span></div>
+      </div>
       <div class="mailbox-actions">
         <button class="btn btn-primary btn-sm" type="button" data-mailbox-action="tokens">${icon('qr')} 二维码</button>
-        <button class="btn btn-secondary btn-sm" type="button" data-mailbox-action="edit">${icon('edit')} 编辑</button>
-        <button class="btn btn-secondary btn-sm" type="button" data-mailbox-action="toggle">${active ? '停用' : '启用'}</button>
         <span class="spacer"></span>
-        <button class="btn btn-danger-soft btn-sm" type="button" data-mailbox-action="delete">${icon('trash')} 删除</button>
+        <button class="btn btn-quiet btn-sm" type="button" data-mailbox-action="edit">编辑</button>
+        <button class="btn btn-quiet btn-sm" type="button" data-mailbox-action="toggle">${active ? '停用' : '启用'}</button>
+        <button class="btn btn-quiet btn-sm mailbox-delete" type="button" data-mailbox-action="delete">删除</button>
       </div>
     </article>`;
 }
@@ -1419,7 +1419,7 @@ function openQrModal(mailbox, payload, { replayed = false } = {}) {
     ...(payload.warnings || []),
   ];
   openModal({
-    title: replayed ? '已生成的二维码' : '二维码已生成',
+    title: replayed ? '投递二维码' : '投递凭证已生成',
     size: 'modal-lg',
     body: `
       <div class="qr-modal-body">
@@ -1427,6 +1427,7 @@ function openQrModal(mailbox, payload, { replayed = false } = {}) {
           <img class="qr-image" src="${esc(payload.qrDataUrl)}" alt="${esc(mailbox.name)} 的投递二维码">
         </div>
         <div class="qr-details">
+          <p class="qr-kicker">NAS 小邮局 · 分享投递入口</p>
           <h3>${esc(mailbox.name)}</h3>
           <p class="meta">${token.type === 'one_time' ? '一次性二维码' : '普通二维码'} · 有效期至 ${esc(fmtDate(token.expiresAt))} · 本次可上传 ${esc(fmtBytes(token.maxTotalSize))}</p>
           <div class="link-box" id="qrLinkBox">${esc(payload.link)}</div>

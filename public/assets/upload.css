@@ -864,3 +864,344 @@ body.elder .auto-note {
     align-items: baseline;
   }
 }
+
+/* Modern Postal Utility · recipient upload experience (build 14) ----------- */
+
+body.upload-page {
+  background: #f5f3ed;
+}
+
+.paper-texture {
+  display: none;
+}
+
+.topbar {
+  width: min(100%, 790px);
+  padding: 24px 24px 14px;
+}
+
+.brand-name {
+  font-family: var(--font-sans);
+  font-size: 1.06rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--green-900);
+}
+
+.elder-toggle {
+  min-height: 38px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--paper-card);
+  color: var(--ink-soft);
+  font-weight: 550;
+  backdrop-filter: none;
+}
+
+.upload-main {
+  width: min(100%, 790px);
+  padding: 8px 24px 36px;
+}
+
+.upload-card {
+  padding: 32px 34px 30px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper-card);
+  box-shadow: 0 4px 18px rgba(32, 43, 36, 0.045);
+}
+
+.letter-head {
+  gap: 18px;
+}
+
+.letter-mark {
+  width: 78px;
+  height: 78px;
+  margin-top: -2px;
+  color: var(--green-900);
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 0.73rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.mailbox-name {
+  margin-top: 5px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 5.3vw, 2.35rem);
+  line-height: 1.24;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.lede {
+  margin-top: 10px;
+  color: var(--ink-soft);
+  font-size: 0.96rem;
+  line-height: 1.75;
+}
+
+.facts {
+  gap: 8px;
+  margin-top: 23px;
+}
+
+.fact {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f8f7f2;
+  background-image: none;
+}
+
+.fact dt {
+  color: var(--muted);
+  font-size: 0.73rem;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+}
+
+.fact dd {
+  margin-top: 3px;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.notice {
+  margin-top: 14px;
+  padding: 11px 13px;
+  border: 1px solid #ecdcb7;
+  border-radius: 10px;
+  background: #fbf5e8;
+  color: #6d4e19;
+  font-size: 0.85rem;
+}
+
+.drop-zone {
+  margin-top: 22px;
+  padding: 28px 20px 23px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 14px;
+  background: #f8f9f6;
+}
+
+.drop-zone:hover,
+.drop-zone.dragging {
+  border-color: var(--green-600);
+  background: #f3f8f3;
+}
+
+.drop-zone .btn-xl {
+  min-height: 56px;
+  padding: 14px 30px;
+  border-radius: 12px;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.drop-hint {
+  margin-top: 13px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.limit-hint {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.rules {
+  margin-top: 15px;
+  border-top-color: var(--line);
+  color: var(--ink-soft);
+}
+
+.rules summary {
+  color: var(--green-800);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.rules summary::before {
+  background: var(--green-100);
+}
+
+.selection {
+  margin-top: 20px;
+}
+
+.selection-head h2 {
+  color: var(--ink);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.file-item {
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #faf9f5;
+}
+
+.file-item.is-done {
+  border-color: #c9dfd2;
+  background: #f2f8f3;
+}
+
+.file-item.is-error {
+  border-color: #efc4bb;
+  background: #fdf3f0;
+}
+
+.file-glyph {
+  border-radius: 8px;
+  background: var(--paper-deep);
+  color: var(--green-900);
+}
+
+.progress-track {
+  border-radius: 999px;
+  background: #e9e8e0;
+}
+
+.progress-fill {
+  border-radius: 999px;
+  background: var(--green-600);
+}
+
+.state-card,
+.success-card {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper-card);
+  box-shadow: 0 4px 18px rgba(32, 43, 36, 0.045);
+}
+
+.state-title {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.state-text {
+  color: var(--ink-soft);
+}
+
+.page-foot {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    padding: 14px 16px 8px;
+  }
+
+  .upload-main {
+    padding: 6px 12px 26px;
+  }
+
+  .upload-card {
+    padding: 22px 18px 22px;
+    border-radius: 18px;
+  }
+
+  .letter-head {
+    gap: 12px;
+  }
+
+  .letter-mark {
+    width: 58px;
+    height: 58px;
+    margin-top: 0;
+  }
+
+  .mailbox-name {
+    font-size: clamp(1.7rem, 8vw, 2rem);
+  }
+
+  .lede {
+    margin-top: 7px;
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .facts {
+    gap: 7px;
+    margin-top: 18px;
+  }
+
+  .fact {
+    padding: 9px 10px;
+    border-radius: 9px;
+  }
+
+  .fact dt {
+    font-size: 0.68rem;
+  }
+
+  .fact dd {
+    font-size: 0.9rem;
+  }
+
+  .drop-zone {
+    margin-top: 16px;
+    padding: 22px 14px 18px;
+    border-radius: 14px;
+  }
+
+  .drop-zone .btn-xl {
+    width: 100%;
+  }
+
+  .state-card,
+  .success-card {
+    padding: 34px 18px 30px;
+    border-radius: 18px;
+  }
+
+  .success-actions,
+  .state-actions {
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+
+  .success-actions .btn,
+  .state-actions .btn {
+    width: 100%;
+  }
+
+  .page-foot {
+    padding: 0 18px 22px;
+    font-size: 0.72rem;
+  }
+
+  .foot-line {
+    display: none;
+  }
+
+  body.elder .upload-card {
+    padding: 26px 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  .facts {
+    grid-template-columns: 1fr;
+  }
+
+  .fact {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+}

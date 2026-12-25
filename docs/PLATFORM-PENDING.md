@@ -33,9 +33,10 @@
 - Dockerfile（`node:24-bookworm-slim` 多阶段构建，使用内置预编译的加密 SQLite 原生模块）、docker-compose.yml、健康检查、数据/共享目录卷映射。
 - 已在 Linux/amd64 Docker 29.6.2 上构建镜像并运行容器：管理员登录、创建投递箱、令牌生成、上传文件成功，文件落在 `/shared/Family/Uploads/<uuid>.jpg`，数据库与 WAL 位于 `/app/data`。
 - 已按官方 UGOS Pro Docker 应用文档建立 `packaging/ugos/` 工程：`project.yaml`、`rootfs_common/docker-compose.yaml`、256×256 图标、amd64/arm64 镜像 tar。
-- 已用官方 `ugcli 1.1.0.31` 校验（`ugcli check passed`）并在 Linux 容器内打包，生成 build 13 的 amd64、arm64 两个 `nasync` UPK（版本 `0.1.0.0013`，开发者/发布者为 Javen Zou），放在 `dist/upk/`；build 9、build 11、build 12 旧包保留作历史对照。
+- 已用官方 `ugcli 1.1.0.31` 校验（`ugcli check passed`）并在 Linux 容器内打包，生成 build 14 的 amd64、arm64 两个 `nasync` UPK（版本 `0.1.0.0014`，开发者/发布者为 Javen Zou），放在 `dist/upk/`；build 9、build 11、build 12、build 13 旧包保留作历史对照。
 - 打包参数：安装时选择主共享文件夹（挂载到 `/shared`）、最多 4 个可选额外文件夹（`EXTRA_DIR_1`–`EXTRA_DIR_4`，挂载到 `/ugapp-shared/extra-n`）、管理员口令、可选二维码公开地址（`PUBLIC_BASE_URL`）；应用端口映射 `29090:8080`；数据目录 `./data` → `/app/data`；平台可访问文件夹入口 `./shared` → `/ugapp-shared`。
-- 镜像 tag：`nas-post-office:0.1.0.0013`，随构建号递增；管理端设置页可通过 `POSTOFFICE_APP_BUILD` 显示当前构建号，便于确认升级后没有继续运行旧镜像。
+- 镜像 tag：`nas-post-office:0.1.0.0014`，随构建号递增；管理端设置页可通过 `POSTOFFICE_APP_BUILD` 显示当前构建号，便于确认升级后没有继续运行旧镜像。
+- build 14 界面重设计：应用 GPT 提案的「Modern Postal Utility」视觉系统，重做全局 tokens、管理端登录、浅色侧栏、投递箱卡片、表单/文件/设置/审计外观、手机上传页与隐私确认信任文案；与 build 13 功能、API、数据库和固定端口一致。
 - build 13 合规与端口复核：核对官方[《应用端口》](https://developer.ugnas.com/cn/doc/backend/application/app-port.html)与 [project.yaml 配置说明](https://developer.ugnas.com/cn/doc/tools/project-yaml.html)，Docker 应用不支持 `dynamic_port`，因此继续固定 `port: 29090` 与 `open_type: tab`。按官方开源合规要求新增 `license_agreement_link`（`docs/LICENSE.md`）和 `source_code_link`（项目仓库）；完善隐私政策、技术支持文档及内置页面的邮箱 `javen.zou@outlook.com` 与 GitHub Issues 反馈渠道，移除开发期/待补文案；管理端和上传页新增首次使用隐私政策确认，用户主动同意前不初始化核心流程；未改业务功能与数据库结构。
 - build 12 帮助与署名：新增公开使用帮助文档 <https://github.com/JavenZou/nas-post-office/blob/main/docs/HELP.md> 并配置到 `i18n.help`；`author`、`publisher` 改为 `Javen Zou`，`official` 与 `publisher_link` 指向 GitHub 主页 <https://github.com/JavenZou>。界面主体与功能保持稳定版不变。
 - build 11 打包：GitHub 登录名改为 `JavenZou` 后，项目源码与文档迁入公开项目仓库 <https://github.com/JavenZou/nas-post-office>；`project.yaml` 的 `privacy_policy_link` 指向 `docs/PRIVACY.md`，`technical_support_link` 指向 `docs/SUPPORT.md`，内置帮助页版本号同步为 build 11。界面、API 与数据迁移保持 build 9 的稳定实现。
@@ -49,7 +50,7 @@
 - 在真实 UGOS Pro NAS 上完成设备签名（`ugdev.sig`）、整机开发授权、手动安装、启动、停止/启动持久化、升级与卸载行为。
 - 验证安装/配置中的 `EXTRA_DIR_1`–`EXTRA_DIR_4` 能否在应用配置页修改并在重启后保持；`allow_add_access_path` 授权入口是否在 `./shared` 中可读。
 - 验证 `open_type: tab` 在真实 UGOS 桌面/客户端内的标签页打开效果。若未来制作原生应用并使用 `inner`，再验证其 `www` 前端目录、JSSDK/WebView 与 CSP 嵌入白名单。
-- 验证从手机端绿联云 App 生成的二维码链接前缀：升级后应能在设置页看到 `UPK 构建 = 0.1.0.0013`；若自动推断的直连地址的主机名仍被平台拦截，填写 `PUBLIC_BASE_URL` 或管理端“上传链接主机地址”为 NAS 局域网 IP/可达域名后重新生成。
+- 验证从手机端绿联云 App 生成的二维码链接前缀：升级后应能在设置页看到 `UPK 构建 = 0.1.0.0014`；若自动推断的直连地址的主机名仍被平台拦截，填写 `PUBLIC_BASE_URL` 或管理端“上传链接主机地址”为 NAS 局域网 IP/可达域名后重新生成。
 - 验证升级加密数据库时 `secrets.key` 在应用数据卷中的持久化、升级/卸载行为；`secrets.key` 丢失后数据库不可恢复，需要纳入备份与升级测试。
 - 确认 UGOS 配置页对可选单路径 `EXTRA_DIR_1`–`EXTRA_DIR_4` 是否提供清空/删除按钮；目前应用无法改变平台控件本身。
 - 安装参数 `type: path` 选择的共享文件夹如何注入 compose、是否具有写入权限；relative `./data` 目录在应用安装目录中的实际位置与升级保留行为。

@@ -897,7 +897,7 @@ test('内置隐私政策与技术支持页面可访问，桌面窗口嵌入时�
   assert.equal(res.status, 200);
   assert.match(html, /隐私政策/);
   assert.match(html, /管理员口令/);
-  assert.match(html, /build 13/);
+  assert.match(html, /build 14/);
   assert.match(html, /javen\.zou@outlook\.com/);
   assert.match(html, /po_privacy_consent/);
   assert.equal(res.headers.get('x-frame-options'), 'DENY');
