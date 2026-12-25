@@ -810,4 +810,6 @@ function init() {
   loadInfo();
 }
 
-init();
+// Do not validate the token, create an upload session or accept files until
+// this browser has recorded an explicit first-use acknowledgement.
+window.POPrivacyConsent.whenAccepted(init);

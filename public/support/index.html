@@ -26,13 +26,13 @@
 
     <main class="legal-card">
       <h1>技术支持</h1>
-      <p class="legal-meta">最后更新：2026 年 12 月 24 日 · NAS 小邮局 v0.1.0（build 12） · 开发者/发布者：Javen Zou</p>
+      <p class="legal-meta">最后更新：2026 年 12 月 25 日 · NAS 小邮局 v0.1.0（build 13） · 开发者/发布者：Javen Zou</p>
       <p class="legal-lead">这里汇总了安装、二维码、共享文件夹、安全设置和数据备份的常见问题。遇到问题时，请先确认当前运行的 UPK 构建号，再按下面的步骤排查，通常可以快速定位到平台配置、网络地址或浏览器兼容性。</p>
 
       <div class="legal-summary">
         <strong>联系与反馈前请先确认</strong>
         <ul class="legal-list">
-          <li>在管理端进入“设置 → 运行环境”，确认 <span class="legal-code">UPK 构建</span> 是当前安装包的版本（build 12 为 <span class="legal-code">0.1.0.0012</span>）。</li>
+          <li>在管理端进入“设置 → 运行环境”，确认 <span class="legal-code">UPK 构建</span> 是当前安装包的版本（build 13 为 <span class="legal-code">0.1.0.0013</span>）。</li>
           <li>准备好 NAS 型号、UGOS 版本、Docker 套件版本、复现步骤和不含敏感信息的截图。</li>
           <li>请勿发送管理员口令、二维码密钥、<span class="legal-code">secrets.key</span>、<span class="legal-code">postoffice.db</span> 或完整上传链接。</li>
         </ul>
@@ -42,21 +42,25 @@
         <h2>1. 反馈渠道</h2>
         <div class="legal-contact-card">
           <div>
-            <strong>应用中心反馈</strong>
-            <span>在绿联云应用中心打开 NAS 小邮局详情页，使用“反馈/技术支持”入口提交问题。</span>
+            <strong>邮件支持</strong>
+            <span>发送问题描述至 <a href="mailto:javen.zou@outlook.com">javen.zou@outlook.com</a>。敏感材料请仅通过此渠道提供，并在发送前移除密码、密钥、数据库和未脱敏的家庭文件。</span>
           </div>
           <div>
-            <strong>开发期反馈</strong>
-            <span>开发/自测阶段可通过 GitHub 项目的技术支持文档反馈给开发者 Javen Zou。</span>
+            <strong>GitHub Issues</strong>
+            <span>非敏感问题、可公开复现的故障与功能建议，请提交到 <a href="https://github.com/JavenZou/nas-post-office/issues" target="_blank" rel="noopener">nas-post-office/issues</a>。</span>
+          </div>
+          <div>
+            <strong>应用中心反馈</strong>
+            <span>应用上架后，也可在绿联云应用中心打开 NAS 小邮局详情页，使用“反馈/技术支持”入口提交问题。</span>
           </div>
           <div>
             <strong>内置帮助</strong>
-            <span>本页面和隐私政策页面可直接在应用内访问，无需登录。</span>
+            <span>本页面和隐私政策页面可直接在应用内访问，无需登录。开发者/发布者：Javen Zou。</span>
           </div>
         </div>
         <p>提交问题时建议使用下面的模板：</p>
         <ul class="legal-list">
-          <li>应用版本/UPK 构建：例如 0.1.0.0012（UPK 或 Docker 镜像）。</li>
+          <li>应用版本/UPK 构建：例如 0.1.0.0013（UPK 或 Docker 镜像）。</li>
           <li>部署方式：Docker Compose / UPK / 本地运行；NAS 型号与架构。</li>
           <li>UGOS、Docker、浏览器或绿联云 App 的版本。</li>
           <li>问题现象、发生时间、操作步骤、预期结果。</li>
@@ -67,6 +71,13 @@
       <section class="legal-section">
         <h2>2. 安装与启动</h2>
         <div class="legal-faq">
+          <details open>
+            <summary>第一次打开只看到隐私政策确认，不能操作</summary>
+            <div class="faq-body">
+              <p>这是正常的首次使用确认。请先阅读弹窗中的摘要，并可点击“阅读完整《隐私政策》”查看全文；点击“同意并继续”后才会进入管理端或文件投递页。点击“暂不同意”不会进入应用。</p>
+              <p>同意记录只保存在当前浏览器本地（<span class="legal-code">po_privacy_consent</span>，含政策版本与确认时间），不会上传服务器。清除浏览器站点数据或换一个浏览器后，会再次显示确认提示。</p>
+            </div>
+          </details>
           <details open>
             <summary>打开应用后管理端没有显示，或一直加载</summary>
             <div class="faq-body">
@@ -155,7 +166,7 @@
           </details>
           <details>
             <summary>发现安全问题怎么办？</summary>
-            <div class="faq-body">请通过应用中心反馈入口联系开发者，说明受影响版本、复现步骤和影响范围。请不要在公开渠道贴出管理员口令、二维码密钥、<span class="legal-code">secrets.key</span> 或数据库文件。</div>
+            <div class="faq-body">请通过邮件联系开发者 Javen Zou（<a href="mailto:javen.zou@outlook.com">javen.zou@outlook.com</a>），说明受影响版本、复现步骤和影响范围；应用上架后也可通过应用中心反馈入口提交非敏感摘要。请不要在公开 GitHub Issue 或其他公开渠道贴出管理员口令、二维码密钥、<span class="legal-code">secrets.key</span>、数据库文件或可直接利用的漏洞细节。</div>
           </details>
         </div>
       </section>

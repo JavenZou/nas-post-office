@@ -1,8 +1,21 @@
 # 自测报告
 
-- 版本：v0.1.0（基线报告为 build 9，测试日期 2026-12-23；build 12 增量验证见下方）
-- 测试环境：Windows（DSH 工作区）；Node.js v24.18.0；npm 12.0.1；Docker 29.6.2 (linux/amd64)；Microsoft Edge 无头模式（Playwright Core，仅用于界面验收）
-- 代码状态：当前构建 **0.1.0.0012**（build 12）：保持原版界面；新增使用帮助并配置到 UPK 与 GitHub；作者/发布者为 `Javen Zou`；`npm test` 24 项全部通过；amd64/arm64 镜像构建成功；新版 UPK 已生成。
+- 版本：v0.1.0（基线报告为 build 9，测试日期 2026-12-23；build 13 增量验证见下方）
+- 测试环境：Windows（DSH 工作区）；Node.js v24.18.0；npm 12.0.1；Docker 29.6.2 (linux/amd64)；Microsoft Edge（首用确认交互走查）
+- 代码状态：当前构建 **0.1.0.0013**（build 13）：补齐许可协议/源码等合规元数据与联系方式，新增首次使用隐私政策确认；`npm test` 24 项全部通过；amd64/arm64 镜像构建成功；新版双架构 UPK 已生成。
+
+## build 13 增量验证（2026-12-25）
+
+- 版本范围：`packaging/ugos/project.yaml` 新增 `license_agreement_link`（[docs/LICENSE.md](../docs/LICENSE.md)）与 `source_code_link`（项目仓库），按官方 project.yaml 文档满足开源组件公示要求；隐私政策、技术支持、使用帮助、许可声明与应用内置 `/privacy`、`/support` 同步更新，公开可用联系方式为 `javen.zou@outlook.com` 与 GitHub Issues；移除“开发期/正式上架前待补”措辞。
+- 首次使用确认：新增本地脚本 `public/assets/privacy-consent.js` 与样式。管理端与上传页初始为 `privacy-pending`；用户主动点击“同意并继续”前不执行 `init()`，因而管理端不请求 `/api/admin/status`、上传页不校验令牌或不创建上传会话。点击“暂不同意”只显示说明并停留在确认层，无法绕过。同意后仅在当前浏览器 `localStorage` 保存 `po_privacy_consent`（政策版本 `2026-12-25` 与确认时间），刷新不再弹出；隐私政策与技术支持页可直接阅读、不被确认层阻断。
+- 端口核对：对照绿联官方[《应用端口》](https://developer.ugnas.com/cn/doc/backend/application/app-port.html)，文档明确“Docker 应用暂不支持动态端口”，官方 Docker 应用示例使用固定 `port`。本应用 `is_docker_app: true`，因此使用固定 `port: 29090` + `open_type: tab`，不使用 `dynamic_port`；Docker Compose/UPK 映射符合该模式。
+- 后端回归：`npm test` 24/24 通过（扩展了内置法律页测试，断言 build 13、新邮箱、`po_privacy_consent`、确认脚本策略版本、管理端/上传页的 `privacy-pending` 与脚本引用）；`node --check` 检查 `privacy-consent.js`、`admin.js`、`upload.js` 通过；修改后的 YAML 经 SnakeYAML 严格解析通过。
+- 浏览器交互走查（本地源码服务，Edge）：全新来源打开 `/admin/` 只显示确认层，焦点位于“同意并继续”，服务端无 `/api/admin/status` 请求；点击“暂不同意”显示“无法继续”提示且仍无 API 请求；重新选择并同意后进入管理员登录页，服务端随后才出现 `/api/admin/status`，刷新后不再弹出。以另一来源打开上传页（无效测试令牌）：同意前无 `/api/upload/*` 请求，同意后才进入令牌校验并显示“二维码无效”。
+- 镜像：`docker buildx build --platform linux/amd64` 与 `linux/arm64` 均基于最终源码构建 `nas-post-office:0.1.0.0013`，分别立即 `docker save` 到 `packaging/ugos/rootfs_{amd64,arm64}/images/nas-post-office-0.1.0.0013.tar`（避免同一 tag 覆盖导致两个架构导出同一镜像）。amd64 最终镜像加载后运行容器：`/healthz` 返回 200，管理员登录成功，`/api/admin/me` 返回 `authenticated=true`、`appBuild=0.1.0.0013`、`databaseEncrypted=true`；`/privacy`、`/support` 均含 build 13、新邮箱与 GitHub Issues 且不含旧 QQ 邮箱；`/admin/` 与上传页含 `privacy-pending` 和确认脚本引用；`/assets/privacy-consent.js` 返回 200 且含 `POLICY_VERSION='2026-12-25'`、`whenAccepted`。
+- UPK：在 `debian:bookworm-slim` 容器内使用官方 Linux 版 `ugcli 1.1.0.31` 执行 `ugcli check --path /work`（**check passed**）与 `ugcli pack --arch all --build 13 --product-series all`，生成 amd64、arm64 两个 `nasync` UPK，以及对应 `.product.json`。
+- 包元数据：双架构 `.product.json` 的 `version=0.1.0.0013`、`appId=com.personal.naspostoffice.app`、`productSeries=nasync`、`allowAddAccessPath=true`；`baseAccessInfo.portInfo.port="29090"`、`openType="tab"`，无动态端口字段。`privacyPolicyLink`、`licenceAgreementLink`、`sourceCodeLink`、`technicalSupportLink` 均写入正确 GitHub 地址；`appHelpManualLink`、`official`、`publisherLink` 指向对应公开页面；zh-CN/en-US 的 `author`、`publisher` 均为 `Javen Zou`。
+- 产物：`amd64_nasync_com.personal.naspostoffice.app_0.1.0.0013.upk`（95,582,559 字节，SHA-256 `ff4b121086d3fbb1379c12e837f92d1771b92957113e2c22294f3759923e45db`）；`arm64_nasync_com.personal.naspostoffice.app_0.1.0.0013.upk`（95,207,670 字节，SHA-256 `9224c6381e2643e1868c838c1ae7dd96ec64c52ef8889a050daeeab9f2f3d0e1`）。均位于 `dist/upk/`，校验清单见 `dist/upk/SHA256SUMS.txt`。
+- **仍未验证/仍需人工确认**：真实绿联 NAS 的 UPK 安装、启动、升级、卸载与设备签名/开发授权；正式 `app_id` 仍为测试占位，提交前必须确认并替换；开发者平台所需主体资料、年龄分级、SBOM（平台页面提及，若要求则补充）等外部材料。公开链接的在线可访问性在推送后核对。
 
 ## build 12 增量验证（2026-12-24）
 

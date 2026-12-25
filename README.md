@@ -8,9 +8,10 @@
 - 支持文件有效期、隔离回收站与自动清理
 - 上传完成有邮戳动画，提供大字体长辈模式
 - 管理端独立口令 + CSRF；上传端只需要有效的二维码令牌
+- 首次打开管理端或上传页先展示隐私政策确认，用户主动同意前不加载核心功能；同意记录只保存在当前浏览器
 
 > 当前状态：P0 核心闭环已实现，保留原版界面。后端自动化测试 24 项全部通过；管理端与上传页已用无头浏览器完成交互验收；Docker 镜像已构建并完成容器启动自测。
-> 当前测试包为 build 12（`0.1.0.0012`）：已按 UGOS Pro 官方 Docker 应用流程生成 `amd64` / `arm64` 两个 UPK 测试包（含正式 `ugcli 1.1.0.31` 校验与 Linux 环境打包）；尚未在真实绿联 NAS 上安装验证（需要平台设备签名/开发授权）。
+> 当前测试包为 build 13（`0.1.0.0013`）：已按 UGOS Pro 官方 Docker 应用流程生成 `amd64` / `arm64` 两个 UPK 测试包（含正式 `ugcli 1.1.0.31` 校验与 Linux 环境打包）；尚未在真实绿联 NAS 上安装验证（需要平台设备签名/开发授权）。
 
 ![管理端投递箱](docs/screenshots/admin-mailboxes.png)
 
@@ -108,23 +109,27 @@ dist/upk/amd64_nasync_com.personal.naspostoffice.app_0.1.0.0009.upk   # x86_64 N
 dist/upk/arm64_nasync_com.personal.naspostoffice.app_0.1.0.0009.upk   # ARM64 NAS（历史包）
 dist/upk/amd64_nasync_com.personal.naspostoffice.app_0.1.0.0011.upk   # x86_64 NAS（历史包）
 dist/upk/arm64_nasync_com.personal.naspostoffice.app_0.1.0.0011.upk   # ARM64 NAS（历史包）
-dist/upk/amd64_nasync_com.personal.naspostoffice.app_0.1.0.0012.upk   # x86_64 NAS（当前）
-dist/upk/arm64_nasync_com.personal.naspostoffice.app_0.1.0.0012.upk   # ARM64 NAS（当前）
+dist/upk/amd64_nasync_com.personal.naspostoffice.app_0.1.0.0012.upk   # x86_64 NAS（历史包）
+dist/upk/arm64_nasync_com.personal.naspostoffice.app_0.1.0.0012.upk   # ARM64 NAS（历史包）
+dist/upk/amd64_nasync_com.personal.naspostoffice.app_0.1.0.0013.upk   # x86_64 NAS（当前）
+dist/upk/arm64_nasync_com.personal.naspostoffice.app_0.1.0.0013.upk   # ARM64 NAS（当前）
 dist/upk/SHA256SUMS.txt
 ```
 
 - 应用 ID 是测试占位 `com.personal.naspostoffice.app`；正式上架前请替换为你自己的正式 ID（上架后不可修改）。
+- **端口模式（build 13 核对）**：官方[《应用端口》](https://developer.ugnas.com/cn/doc/backend/application/app-port.html)文档明确“Docker 应用暂不支持动态端口”，官方 Docker 应用示例也使用固定 `port`。因此本应用作为 `is_docker_app: true` 的应用采用固定端口 `29090` + `open_type: tab`，**不使用 `dynamic_port`**；若平台后续开放 Docker 动态端口，再另做原生/容器适配。
+- build 13：按上架合规要求补齐 `license_agreement_link` 与 `source_code_link`，新增[软件许可与第三方开源声明](docs/LICENSE.md)；隐私政策与技术支持页面补充真实可用的邮箱和 GitHub Issues 反馈渠道，移除“开发期/正式上架前待补”措辞；新增**首次使用隐私政策确认层**，管理端与上传页在用户点击“同意并继续”前不初始化核心流程，同意记录仅保存在当前浏览器；文档与内置页面同步更新。未修改业务功能、数据库结构与固定端口方案。
 - build 12：新增公开的 [使用帮助](docs/HELP.md)，配置到 UPK 的 `i18n.help`；`author`、`publisher` 改为 `Javen Zou`，`official` 与 `publisher_link` 均指向 GitHub 主页 <https://github.com/JavenZou>；帮助页与隐私页版本说明同步为 build 12。界面、功能与安装参数保持不变，并重新执行完整 UPK 校验打包。
 - build 11：项目迁入独立 GitHub 项目仓库 `JavenZou/nas-post-office`；`project.yaml` 的公开隐私政策、技术支持字段改用项目仓库 `docs/` 下文档；界面、功能与安装参数保持不变，回归测试 24 项全部通过，amd64/arm64 镜像已重建并完成完整 UPK 校验打包。
 - build 10：保持 build 9 的原版界面与全部既有功能；在 `project.yaml` 补齐公开的隐私政策与技术支持 GitHub 链接，内置帮助页的版本说明同步为 build 10。回归测试 24 项全部通过，amd64/arm64 镜像均已重建，amd64 容器完成启动与构建号自测。
-- 公开链接：GitHub 登录名为 `JavenZou`（显示名 Javen Zou）；项目仓库为 <https://github.com/JavenZou/nas-post-office>，隐私政策为 <https://github.com/JavenZou/nas-post-office/blob/main/docs/PRIVACY.md>，技术支持为 <https://github.com/JavenZou/nas-post-office/blob/main/docs/SUPPORT.md>，使用帮助为 <https://github.com/JavenZou/nas-post-office/blob/main/docs/HELP.md>；三条分别写入 `privacy_policy_link`、`technical_support_link` 与 `i18n.help`，`i18n.official` 与 `i18n.publisher_link` 指向 <https://github.com/JavenZou>。
+- 公开链接：GitHub 登录名为 `JavenZou`（显示名 Javen Zou）；项目仓库为 <https://github.com/JavenZou/nas-post-office>，隐私政策为 <https://github.com/JavenZou/nas-post-office/blob/main/docs/PRIVACY.md>，技术支持为 <https://github.com/JavenZou/nas-post-office/blob/main/docs/SUPPORT.md>，使用帮助为 <https://github.com/JavenZou/nas-post-office/blob/main/docs/HELP.md>，软件许可与第三方开源声明为 <https://github.com/JavenZou/nas-post-office/blob/main/docs/LICENSE.md>；分别写入 `privacy_policy_link`、`technical_support_link`、`i18n.help`、`license_agreement_link`，`source_code_link` 指向项目仓库，`i18n.official` 与 `i18n.publisher_link` 指向 <https://github.com/JavenZou>。
 - build 9：修复 Docker 应用设置为 `open_type: inner` 时桌面窗口只显示 UGOS 桌面的问题，恢复用浏览器标签页打开（`open_type: tab`）。UGOS 的 `inner` 窗口需要原生应用提供 `rootfs_common/www` 桌面前端，而官方 Docker 应用目录只允许 `icon.png` 与 `docker-compose.yaml`，因此 Docker 包无法提供该前端；要真正内置窗口需要另行制作原生应用。
-- build 8 已实现并保留：数据库改为加密 SQLite，旧版明文数据库首次启动自动迁移；内部密钥迁移到 `secrets.key`，管理员口令继续使用 scrypt 哈希；新增内置 `/privacy` 隐私政策与 `/support` 技术支持页面，管理端与上传页均可打开。build 7 以来的额外可访问文件夹、自定义二维码地址、二维码再次展示、`#recycle` 过滤和新建子目录功能继续保留。每版镜像使用独立 tag（当前为 `nas-post-office:0.1.0.0012`），升级后可核对“UPK 构建”。
-- `dist/upk/` 中保留 build 9、build 11 的历史安装包，仅作对照；新安装或升级请使用 `0.1.0.0012`，升级后在“设置 → 运行环境”确认 `UPK 构建 = 0.1.0.0012`。
+- build 8 已实现并保留：数据库改为加密 SQLite，旧版明文数据库首次启动自动迁移；内部密钥迁移到 `secrets.key`，管理员口令继续使用 scrypt 哈希；新增内置 `/privacy` 隐私政策与 `/support` 技术支持页面，管理端与上传页均可打开。build 7 以来的额外可访问文件夹、自定义二维码地址、二维码再次展示、`#recycle` 过滤和新建子目录功能继续保留。每版镜像使用独立 tag（当前为 `nas-post-office:0.1.0.0013`），升级后可核对“UPK 构建”。
+- `dist/upk/` 中保留 build 9、build 11、build 12 的历史安装包，仅作对照；新安装或升级请使用 `0.1.0.0013`，升级后在“设置 → 运行环境”确认 `UPK 构建 = 0.1.0.0013`。
 - 安装时需填写：共享文件夹（挂载为 `/shared`）、管理员口令（至少 8 位）。
 - 打开端口：`29090` → 容器 `8080`；安装后访问 `http://<NAS IP>:29090/admin/`。
 - 测试安装需要开启 UGOS Pro 的应用开发授权并放置 `ugdev.sig`，详见 [打包与安装说明](packaging/ugos/README.md)。
-- 正式上架还需补：正式 app_id、许可协议/源码等公开链接、开发者签名、软著与主体材料。
+- 正式上架仍需确认：正式 app_id（当前仍为测试占位）、开发者签名/授权、平台要求的主体与审核材料。公开隐私政策、技术支持、许可与源码链接已配置。
 
 ## 使用流程
 
@@ -199,7 +204,7 @@ dist/upk/SHA256SUMS.txt
 | `POSTOFFICE_PUBLIC_BASE_URL` | 空（UPK 安装参数 `PUBLIC_BASE_URL` 可选） | 初始“上传链接主机地址”；也可在管理端设置中修改。自动推断的直连地址仍被平台拦截时，应显式填写 `http://<NAS IP>:29090` 或 HTTPS 域名 |
 | `POSTOFFICE_ALLOW_EMBED` | `0` | 可选的嵌入式打开开关：仅允许同主机/localhost 来源 iframe 嵌入；当前 `open_type: tab` 的 Docker UPK 未启用 |
 | `POSTOFFICE_FRAME_ANCESTORS` | 空 | 显式指定 CSP `frame-ancestors` 白名单；优先级高于自动生成的同主机/localhost 白名单 |
-| `POSTOFFICE_APP_BUILD` | 空（UPK 为 `0.1.0.0012`） | 在管理端“设置 → 运行环境”显示当前 UPK 构建号，用于确认升级是否生效 |
+| `POSTOFFICE_APP_BUILD` | 空（UPK 为 `0.1.0.0013`） | 在管理端“设置 → 运行环境”显示当前 UPK 构建号，用于确认升级是否生效 |
 | `POSTOFFICE_ADMIN_PASSWORD` | 空 | 首次启动直接创建管理员（至少 8 位）；不设置则使用安装码初始化 |
 | `POSTOFFICE_SETUP_CODE` | 随机 | 自定义首次安装码；未设置时启动日志随机生成 |
 | `TRUST_PROXY` | `0` | 位于反向代理后设为 `1`，才会信任 `X-Forwarded-For/Proto` |
@@ -249,9 +254,10 @@ npm test
 
 - 后端自动化测试：24 项，全部通过（令牌、二维码、二维码再次展示、上传、一次性会话、multipart、大小/类型拦截、限流、5 个并发会话、到期回收、重启恢复、路径穿越、管理员鉴权、多共享根目录、整卷目录过滤与同名去重、`#` 系统目录过滤、数据库加密、隐私/技术支持页面、旧版明文数据库加密迁移、v1→v2 数据库迁移等）。
 - 浏览器交互验收：管理端登录、投递箱、共享文件夹下拉与目录浏览器、二维码弹窗、文件编辑/回收站/恢复/批量彻底删除、设置保存、一次性二维码撤销；手机视口上传成功页、长辈模式、一次性二维码完成与失效页。见 [自测报告](docs/TEST-REPORT.md)。
-- Docker 自测：镜像 `nas-post-office:0.1.0.0012` 的 amd64/arm64 版本均构建成功；amd64 镜像加载后 `healthz` 正常、管理员登录成功，`/api/admin/me` 返回 `appBuild=0.1.0.0012`、`databaseEncrypted=true`，容器内页面确认仍为原版 UI 且构建号已更新。build 9 曾完成容器内上传、回收站、二维码与隐私页面等业务自测，后端回归测试继续全部通过。
+- Docker 自测（build 13）：镜像 `nas-post-office:0.1.0.0013` 的 amd64/arm64 版本均构建成功；amd64 镜像加载后 `healthz` 正常、管理员登录成功，`/api/admin/me` 返回 `appBuild=0.1.0.0013`、`databaseEncrypted=true`；`/privacy`、`/support` 返回更新后的 build 13 内容与联系方式，`/admin/`、上传页、`privacy-consent.js` 均随镜像提供。
+- 首次使用确认实测（本地源码服务 + Microsoft Edge）：全新浏览器的管理端和上传页均先显示阻断式隐私确认，点击“暂不同意”仍停留在确认层且服务端日志没有 `/api/admin/status` 或上传接口请求；点击“同意并继续”后管理端进入登录页、上传页才开始校验令牌，刷新后不再重复弹窗。同意记录仅写入浏览器 `localStorage` 的 `po_privacy_consent`。
 - 100 MB 流式上传在本机回环环境完成（约 0.56 秒，仅作功能验证，不代表 NAS 性能）。
-- UPK：使用官方 Linux 版 `ugcli 1.1.0.31` 校验通过（`check passed`），并在 Debian 容器内打包生成 build 12 的 `amd64`、`arm64` 两个 nasync 安装包（`0.1.0.0012`，开发者/发布者为 `Javen Zou`）。已核对 `openType=tab`、端口 `29090`、`allowAddAccessPath=true`、安装参数完整，`privacyPolicyLink`、`technicalSupportLink`、`help`、`official`、`publisherLink` 在双架构元数据中均指向正确的 GitHub 地址；产物、校验值与安装说明位于 `dist/upk/`。
+- UPK（build 13）：使用官方 Linux 版 `ugcli 1.1.0.31` 校验通过（`check passed`），并在 Debian 容器内打包生成 `amd64`、`arm64` 两个 nasync 安装包（`0.1.0.0013`，开发者/发布者为 `Javen Zou`）。已核对双架构 `.product.json`：`version=0.1.0.0013`、`appId=com.personal.naspostoffice.app`、`productSeries=nasync`、`allowAddAccessPath=true`、`openType=tab`、固定端口 `29090`（无 `dynamic_port`）；`privacyPolicyLink`、`licenceAgreementLink`、`sourceCodeLink`、`technicalSupportLink`、`appHelpManualLink` 均已写入，`author`/`publisher` 为 `Javen Zou`。产物与 SHA-256 位于 `dist/upk/`。
 - **尚未验证**：绿联 UGOS Pro 实机安装/启动、UPK 升级、iOS Safari/Android Chrome/微信内置浏览器的真机上传、反向代理后的真实 HTTPS 网络、NAS 磁盘性能与长期清理稳定性。
 
 ## 文档索引
@@ -262,6 +268,7 @@ npm test
 - [安全说明](docs/SECURITY.md)
 - [隐私政策](docs/PRIVACY.md)（应用内 `/privacy`）
 - [技术支持](docs/SUPPORT.md)（应用内 `/support`）
+- [软件许可与第三方开源声明](docs/LICENSE.md)
 - [自测报告与验收对照](docs/TEST-REPORT.md)
 - [平台适配与待确认清单](docs/PLATFORM-PENDING.md)
 - [UGOS Pro / UPK 打包与安装说明](packaging/ugos/README.md)
@@ -275,7 +282,7 @@ npm test
 5. **AI 仅本地规则分类**：云端 AI 属 P2，默认关闭且当前版本未启用；管理端不会发出任何 AI 外网请求。
 6. **容器权限**：Docker 镜像默认以 root 运行以兼容 NAS 共享目录挂载；生产环境建议按实际共享目录权限配置 `user` 或 ACL。实际文件以 `0600` 权限写入（应用可通过管理端下载）；如需 NAS 其他账号直接浏览共享目录，请在部署时调整运行用户/目录 ACL。
 7. **单进程限流**：IP/令牌/全局限流使用内存滑动窗口，进程重启后计数清零；后续如多实例部署需改为共享存储。
-8. **UPK 交付**：已生成 `amd64`/`arm64` 开发自测 UPK 并提供打包工程；仍使用占位 `app_id`，未提交软著/承诺函等上架材料，也未在真实 NAS 上安装验证。正式上架需替换 `app_id`、补充公开合规链接并完成开发者签名/审核。
+8. **UPK 交付**：已生成 `amd64`/`arm64` 开发自测 UPK 并提供打包工程；仍使用占位 `app_id`，未提交软著/承诺函等上架材料，也未在真实 NAS 上安装验证。公开的隐私政策、技术支持、许可协议与源码链接已补齐；正式上架仍需确认正式 `app_id`、准备主体与审核材料并完成开发者签名/真机验证。
 9. **Docker 应用 / 浏览器标签页打开**：当前为 Docker 应用，`open_type: tab`。实测把 Docker 应用设为 `inner` 时，UGOS 桌面窗口无法加载应用前端（官方 Docker 目录不允许 `www` 前端文件），会显示 UGOS 桌面本身，因此 build 9 已恢复 tab。代码保留了可选的受控嵌入能力（`POSTOFFICE_ALLOW_EMBED`），但当前 UPK 未启用。要真正在 NAS 桌面内独立窗口打开，需要另行制作原生应用版本并打包 Node.js 运行时。
 
 ## 源码结构

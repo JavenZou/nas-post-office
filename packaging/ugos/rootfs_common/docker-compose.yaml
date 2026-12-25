@@ -1,6 +1,6 @@
 services:
   postoffice:
-    image: nas-post-office:0.1.0.0012
+    image: nas-post-office:0.1.0.0013
     restart: always
     network_mode: bridge
     ports:
@@ -16,7 +16,7 @@ services:
       # 手机端绿联云 App 的网关 Host 自动转换为 NAS 直连端口 29090
       - POSTOFFICE_PUBLIC_PORT=29090
       - POSTOFFICE_PUBLIC_SCHEME=http
-      - POSTOFFICE_APP_BUILD=0.1.0.0012
+      - POSTOFFICE_APP_BUILD=0.1.0.0013
       # 额外可访问文件夹的显示名称（取宿主机文件夹名）
       - POSTOFFICE_EXTRA_ROOT_1=${EXTRA_DIR_1}
       - POSTOFFICE_EXTRA_ROOT_2=${EXTRA_DIR_2}

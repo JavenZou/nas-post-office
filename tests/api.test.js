@@ -897,6 +897,9 @@ test('内置隐私政策与技术支持页面可访问，桌面窗口嵌入时�
   assert.equal(res.status, 200);
   assert.match(html, /隐私政策/);
   assert.match(html, /管理员口令/);
+  assert.match(html, /build 13/);
+  assert.match(html, /javen\.zou@outlook\.com/);
+  assert.match(html, /po_privacy_consent/);
   assert.equal(res.headers.get('x-frame-options'), 'DENY');
   assert.match(res.headers.get('content-security-policy'), /frame-ancestors 'none'/);
 
@@ -905,10 +908,30 @@ test('内置隐私政策与技术支持页面可访问，桌面窗口嵌入时�
   assert.equal(res.status, 200);
   assert.match(html, /技术支持/);
   assert.match(html, /secrets\.key/);
+  assert.match(html, /javen\.zou@outlook\.com/);
+  assert.match(html, /隐私政策确认/);
+
+  res = await fetch(`${baseUrl}/assets/privacy-consent.js`);
+  const consentScript = await res.text();
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-type'), /javascript/);
+  assert.match(consentScript, /po_privacy_consent/);
+  assert.match(consentScript, /POLICY_VERSION = '2026-12-25'/);
+  assert.match(consentScript, /whenAccepted/);
+
+  res = await fetch(`${baseUrl}/u/abcdefgh12345678`);
+  html = await res.text();
+  assert.equal(res.status, 200);
+  assert.match(html, /class="privacy-pending"/);
+  assert.match(html, /data-privacy-surface="文件投递页"/);
+  assert.match(html, /src="\/assets\/privacy-consent\.js"/);
 
   const embedded = await setup(t, { allowEmbed: true });
   res = await fetch(`${embedded.baseUrl}/admin/`);
   assert.equal(res.status, 200);
+  html = await res.text();
+  assert.match(html, /class="privacy-pending"/);
+  assert.match(html, /src="\/assets\/privacy-consent\.js"/);
   assert.equal(res.headers.get('x-frame-options'), null);
   const csp = res.headers.get('content-security-policy');
   assert.match(csp, /frame-ancestors 'self'/);
@@ -1056,4 +1079,3 @@ test('v1 数据库自动迁移到多共享根结构，旧投递箱仍可上传',
     }
   }
 });
-

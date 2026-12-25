@@ -183,7 +183,7 @@ POSTOFFICE_PUBLIC_BASE_URL=https://nas.example.com
 1. **共享目录**：代码读取 `POSTOFFICE_SHARED_ROOT`，未设置时回退 `UGAPP_SHARED_DIR`。当前 UPK 通过安装参数 `SHARED_DIR` 挂载到 `/shared`；如果平台注入多个目录或约定不同，需要调整 compose 或后续把代码扩展为多根目录。
 2. **反向代理与入口**：应用自带独立管理员口令和 CSRF；尚未解析绿联应用入口的登录态。若平台能在反向代理注入可信管理员身份，可增加一个适配层（读取并校验平台头/会话），而无需改业务 API。
 3. **运行时**：Docker 使用 `node:24-bookworm-slim`，依赖 `better-sqlite3-multiple-ciphers`（带加密能力的 SQLite 原生模块，使用包内自带预编译二进制，`npm ci --ignore-scripts` 安装）、`busboy`、`qrcode`。UPK 以 Docker 镜像 tar 形式交付，镜像 tag 与 compose 一致。
-4. **打包元数据**：已按官方 `project.yaml` / `docker-compose.yaml` 规范生成，`ugcli check` 通过，并已用 Linux 版 `ugcli` 打包出 amd64/arm64 UPK。正式上架仍需替换占位 `app_id`、补公开合规链接并通过开发者签名/审核。
+4. **打包元数据**：已按官方 `project.yaml` / `docker-compose.yaml` 规范生成，`ugcli check` 通过，并已用 Linux 版 `ugcli` 打包出 amd64/arm64 UPK。隐私政策、技术支持、许可协议、源码链接已公开配置；正式上架仍需替换占位 `app_id`，并完成开发者签名/审核与真机验证。
 5. **权限/合规**：需要确认 UGOS 授权目录权限是否被系统重置。应用不依赖文件系统权限做投递箱隔离，投递箱隔离由令牌与数据库控制；即使目录权限较宽，其他投递箱仍不可通过上传端越权访问。
-6. **HTTPS 与二维码**：应用当前对非 HTTPS 主机地址给出警告但不强制拒绝，以便 Docker/局域网自测；正式上架前请让平台反代/入口确保 HTTPS，或后续增加“仅允许 HTTPS 生成二维码”的强制开关。
+6. **HTTPS 与二维码**：应用当前对非 HTTPS 主机地址给出警告但不强制拒绝，以便 Docker/局域网自测；面向家庭局域网以外使用时，建议通过可信 HTTPS 反向代理或受控平台入口访问，并留意后续版本是否提供“仅允许 HTTPS 生成二维码”的强制开关。
 7. **真机验证**：需要在目标 NAS 上验证安装/启动/升级，以及 iOS Safari、Android Chrome、微信内置浏览器、手机图片/视频 HEIC/MP4 上传与 2GB 大文件场景。

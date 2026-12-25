@@ -2287,4 +2287,6 @@ async function init() {
   }
 }
 
-init();
+// Do not query the admin API (or show login/setup) until this browser has
+// recorded an explicit first-use acknowledgement of the privacy notice.
+window.POPrivacyConsent.whenAccepted(init);
